@@ -7,6 +7,25 @@
   <meta name="description" content="Arora Couture — handcrafted Indian bridal couture, lehengas, sarees and reception gowns. Bespoke design, hand embroidery and personal fittings." />
   <meta name="theme-color" content="#0f0709" />
   <script>
+    /* Start at the hero on reload, including when the URL has a section link. */
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      const previousRestoration = history.scrollRestoration;
+      history.scrollRestoration = "manual";
+      if (location.hash) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+      window.scrollTo(0, 0);
+      window.addEventListener("pageshow", () => {
+        window.scrollTo(0, 0);
+        setTimeout(() => {
+          history.scrollRestoration = previousRestoration;
+          if (window.gsap && window.ScrollTrigger) {
+            window.ScrollTrigger.clearScrollMemory(previousRestoration);
+          }
+        }, 0);
+      }, { once: true });
+    }
+
     /* set theme before paint: saved choice, else follow the system */
     (function () {
       var t = localStorage.getItem("ac-theme");
@@ -17,17 +36,18 @@
   <link rel="preload" as="image" href="assets/atelier.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-loading">
 
   <!-- ============ LOADER ============ -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__curtain loader__curtain--l"></div>
-    <div class="loader__curtain loader__curtain--r"></div>
+    <div class="loader__backdrop"></div>
+    <div class="loader__edge"></div>
     <div class="loader__inner">
       <svg class="loader__mono" viewBox="0 0 120 120" fill="none">
+        <path class="mono-trace" d="M6 143 V60 A54 54 0 0 1 114 60 V143" />
         <circle class="mono-ring" cx="60" cy="60" r="54" />
         <circle class="mono-ring mono-ring--in" cx="60" cy="60" r="49" />
         <path class="mono-a" d="M36 88 L60 28 L84 88" />
@@ -67,11 +87,11 @@
         <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
       </button>
       <a href="#appointment" class="btn btn--ghost nav__cta" data-magnetic><span>Book Appointment</span></a>
-      <button class="nav__burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
 
-  <div class="menu" id="menu">
+  <div class="menu" id="menu" inert data-lenis-prevent>
     <nav>
       <a href="#story"><small>01</small>Story</a>
       <a href="#collection"><small>02</small>Collection</a>
@@ -156,12 +176,12 @@
 
     <!-- ============ COLLECTION (horizontal) ============ -->
     <section class="collection" id="collection">
-      <div class="collection__track" id="hTrack">
+      <div class="collection__track" id="hTrack" tabindex="0" aria-label="Collection looks">
         <div class="collection__intro">
           <p class="eyebrow"><span class="line"></span>The Collection</p>
           <h2 class="title big">Five looks,<br/><em>five celebrations.</em></h2>
           <p>From the first turmeric-yellow morning to the last dance of the reception — a wardrobe for every chapter of the wedding.</p>
-          <span class="hint">Scroll to explore <i>→</i></span>
+          <span class="hint"><span class="hint__desktop">Scroll to explore</span><span class="hint__touch">Swipe to explore</span><i>→</i></span>
         </div>
 
         <article class="look" data-cursor="view">

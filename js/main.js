@@ -10,8 +10,40 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  const compactLayout = window.matchMedia("(max-width: 1024px)");
+  const desktopLayout = "(width > 1024px)";
+  const burger = $("#burger");
+  const menu = $("#menu");
+  let lenis = null;
+
+  const setMenuOpen = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    menu.inert = !open;
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) {
+      menu.scrollTop = 0;
+      lenis?.stop();
+    } else {
+      lenis?.start();
+    }
+  };
+
+  burger.addEventListener("click", () => setMenuOpen(menu.inert));
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenuOpen(false);
+  }, { capture: true });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || menu.inert) return;
+    setMenuOpen(false);
+    burger.focus();
+  });
+  compactLayout.addEventListener("change", (e) => {
+    if (!e.matches && !menu.inert) setMenuOpen(false);
+  });
+
   // Fallback: if GSAP failed to load (offline), just show the page.
-  if (!window.gsap) {
+  if (!window.gsap || !window.ScrollTrigger) {
     window.addEventListener("load", () => {
       $("#loader").remove();
       document.body.classList.remove("is-loading");
@@ -103,7 +135,6 @@
   /* ---------------------------------------------------------
      SMOOTH SCROLL (Lenis)
      --------------------------------------------------------- */
-  let lenis = null;
   if (window.Lenis && !reduced) {
     lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
@@ -113,15 +144,14 @@
   }
   const scrollTo = (target) => {
     if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.6 });
-    else (typeof target === "string" ? $(target) : target)?.scrollIntoView({ behavior: "smooth" });
+    else if (target === 0) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    else $(target)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   };
   $$('a[href^="#"]').forEach((a) =>
     a.addEventListener("click", (e) => {
       const id = a.getAttribute("href");
       if (id.length < 2 || !$(id)) return;
       e.preventDefault();
-      document.body.classList.remove("menu-open");
-      lenis?.start();
       scrollTo(id === "#top" ? 0 : id);
     })
   );
@@ -131,6 +161,8 @@
      --------------------------------------------------------- */
   const loader = $("#loader");
   const countEl = $("#loaderCount");
+  const loaderLogo = $(".loader__mono", loader);
+  const loaderTrace = $(".mono-trace", loader);
   const heroImg = $("#heroImg");
 
   // prep the SVG strokes for drawing
@@ -140,12 +172,13 @@
     p.style.strokeDashoffset = len;
   });
 
-  // initial hidden states for the hero (revealed after the curtain opens)
-  gsap.set(".nav", { yPercent: -120 });
-  gsap.set(heroImg, { scale: 1.2 });
+  if (!reduced) {
+    gsap.set(loaderTrace, { autoAlpha: 1 });
+    gsap.set(".nav", { yPercent: -120 });
+    gsap.set(heroImg, { scale: 1.2 });
+  }
 
-  // wait for real assets + a minimum show time so the animation is enjoyed
-  // only wait for the hero video's first frame (2.2s max) — not the whole page
+  // Give the hero image up to 2.2 seconds to load.
   const heroReady = new Promise((res) => {
     if (heroImg.complete) return res();
     heroImg.addEventListener("load", res, { once: true });
@@ -162,7 +195,8 @@
 
   const intro = gsap.timeline({ defaults: { ease: "power3.inOut" } });
   intro
-    .to(".mono-ring", { strokeDashoffset: 0, duration: 0.9, stagger: 0.1 }, 0)
+    .to(loaderTrace, { strokeDashoffset: 0, duration: 1.15, ease: "power2.inOut" }, 0)
+    .to(".mono-ring", { strokeDashoffset: 0, duration: 0.68, stagger: 0.1 }, 0.35)
     .to(".mono-a", { strokeDashoffset: 0, duration: 0.8 }, 0.15)
     .to(".mono-thread", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.5)
     .from(".mono-bead", { scale: 0, transformOrigin: "center", duration: 0.4, ease: "back.out(3)" }, 0.9)
@@ -173,25 +207,38 @@
   if (reduced) intro.progress(1);
 
   Promise.all([heroReady, intro]).then(() => {
+    if (reduced) {
+      finishLoader();
+      return;
+    }
     gsap.to(progress, { v: 100, duration: 0.3, ease: "power2.out", onUpdate: renderCount, onComplete: exitLoader });
   });
 
+  function finishLoader() {
+    loader.remove();
+    document.body.classList.remove("is-loading");
+    lenis?.start();
+    ScrollTrigger.refresh();
+  }
+
   function exitLoader() {
-    const tl = gsap.timeline({
-      onComplete: () => {
-        loader.remove();
-        ScrollTrigger.refresh();
-      },
-    });
-    // page becomes usable as soon as the curtains are open
-    tl.add(() => { document.body.classList.remove("is-loading"); if (lenis) lenis.start(); }, 1.0);
-    tl.to(".loader__mono", { scale: 1.2, autoAlpha: 0, duration: 0.5, ease: "power3.in" }, 0)
-      .to(".lw-main span", { yPercent: -120, duration: 0.45, stagger: 0.03, ease: "power3.in" }, 0)
+    const logo = loaderLogo.getBoundingClientRect();
+    const x = logo.left + logo.width / 2;
+    const y = logo.top + logo.height / 2;
+    const radius = Math.hypot(Math.max(x, loader.clientWidth - x), Math.max(y, loader.clientHeight - y)) + 2;
+    gsap.set(loader, { "--reveal-x": x + "px", "--reveal-y": y + "px", "--reveal-radius": "0px" });
+    loader.classList.add("is-revealing");
+
+    const tl = gsap.timeline({ onComplete: finishLoader });
+    tl.to(loaderTrace, { autoAlpha: 0, duration: 0.28 }, 0)
+      .to(".lw-main span", { yPercent: -120, duration: 0.4, stagger: 0.025, ease: "power3.in" }, 0)
       .to([".lw-sub", ".loader__bar", ".loader__foot"], { autoAlpha: 0, duration: 0.3 }, 0)
-      .to(".loader__curtain--l", { xPercent: -101, duration: 1.1, ease: "expo.inOut" }, 0.3)
-      .to(".loader__curtain--r", { xPercent: 101, duration: 1.1, ease: "expo.inOut" }, 0.3)
-      .to(heroImg, { scale: 1, duration: 2, ease: "expo.out" }, 0.45)
-      .to(".nav", { yPercent: 0, duration: 1, ease: "expo.out", clearProps: "transform" }, 0.9);
+      .to(loaderLogo, { scale: 0.82, autoAlpha: 0, duration: 0.38, ease: "power2.in" }, 0.08)
+      .to(loader, { "--reveal-radius": radius + "px", duration: 1.05, ease: "power3.inOut" }, 0.18)
+      .to(".loader__edge", { opacity: 0.85, duration: 0.3 }, 0.18)
+      .to(".loader__edge", { opacity: 0, duration: 0.42 }, 0.8)
+      .to(heroImg, { scale: 1, duration: 1.05, ease: "expo.out" }, 0.18)
+      .to(".nav", { yPercent: 0, duration: 0.5, ease: "expo.out", clearProps: "transform" }, 0.73);
   }
 
   /* ---------------------------------------------------------
@@ -241,19 +288,25 @@
     gsap.to(o, { v: end, duration: 2.2, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%" }, onUpdate: () => (el.textContent = Math.round(o.v)) });
   });
 
-  // Collection — pinned horizontal scroll on desktop, native swipe on mobile
+  // Collection — vertical page scrolling drives the horizontal track.
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 861px)", () => {
-    const track = $("#hTrack");
-    const dist = () => track.scrollWidth - window.innerWidth;
+  const collection = $("#collection");
+  const track = $("#hTrack");
+  collection.classList.add("is-scroll-driven");
+
+  mm.add({ desktop: desktopLayout, compact: compactLayout.media }, ({ conditions }) => {
+    const dist = () => Math.max(0, track.offsetWidth - collection.clientWidth);
     const h = gsap.to(track, {
       x: () => -dist(), ease: "none",
       scrollTrigger: {
-        trigger: ".collection", start: "top top", end: () => "+=" + dist(),
-        pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+        trigger: collection, start: "top top", end: () => "+=" + dist(),
+        pin: true, scrub: conditions.desktop ? 1 : true,
+        invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1,
         onUpdate: (st) => gsap.set("#hProgress", { scaleX: st.progress }),
       },
     });
+
+    if (!conditions.desktop) return;
     $$(".look").forEach((look, i) => {
       gsap.fromTo($(".look__img img", look), { xPercent: -14 }, {
         xPercent: 0, ease: "none",
@@ -264,11 +317,6 @@
         scrollTrigger: { trigger: look, containerAnimation: h, start: "left 95%" },
       });
     });
-  });
-  mm.add("(max-width: 860px)", () => {
-    $$(".look").forEach((look) =>
-      gsap.from(look, { y: 60, autoAlpha: 0, duration: 1, scrollTrigger: { trigger: ".collection", start: "top 70%" } })
-    );
   });
 
   // Craft cards
@@ -282,14 +330,16 @@
   });
 
   // Film — window opens to full screen
-  const film = gsap.timeline({
-    scrollTrigger: { trigger: ".film", start: "top top", end: "+=110%", pin: true, scrub: 1 },
+  mm.add(desktopLayout, () => {
+    const film = gsap.timeline({
+      scrollTrigger: { trigger: ".film", start: "top top", end: "+=110%", pin: true, scrub: 1 },
+    });
+    film
+      .to("#filmFrame", { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none" }, 0)
+      .to("#filmFrame video", { scale: 1, ease: "none" }, 0)
+      .from(".film__quote .script", { autoAlpha: 0, y: 40, ease: "power2.out", duration: 0.4 }, 0.35)
+      .from(".film__quote p", { autoAlpha: 0, y: 60, ease: "power2.out", duration: 0.45 }, 0.45);
   });
-  film
-    .to("#filmFrame", { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none" }, 0)
-    .to("#filmFrame video", { scale: 1, ease: "none" }, 0)
-    .from(".film__quote .script", { autoAlpha: 0, y: 40, ease: "power2.out", duration: 0.4 }, 0.35)
-    .from(".film__quote p", { autoAlpha: 0, y: 60, ease: "power2.out", duration: 0.45 }, 0.45);
 
   // Process — gold line draws, dots light up
   gsap.to("#processLine", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".process__list", start: "top 60%", end: "bottom 60%", scrub: true } });
@@ -312,7 +362,7 @@
   /* ---------------------------------------------------------
      TESTIMONIALS
      --------------------------------------------------------- */
-  const words = $$(".word"), dots = $$("#wordsDots button");
+  const words = $$("#words .word"), dots = $$("#wordsDots button");
   let wi = 0, wTimer;
   const showWord = (n) => {
     if (n === wi) return;
@@ -340,14 +390,11 @@
   };
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  $("#burger").addEventListener("click", () => {
-    const open = document.body.classList.toggle("menu-open");
-    if (open) {
-      lenis?.stop();
-      gsap.fromTo(".menu a", { yPercent: 80, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, stagger: 0.07, duration: 0.9, delay: 0.3, ease: "expo.out" });
-    } else lenis?.start();
+  burger.addEventListener("click", () => {
+    if (!menu.inert && !reduced) {
+      gsap.fromTo(".menu a", { yPercent: 80 }, { yPercent: 0, stagger: 0.07, duration: 0.9, ease: "expo.out", overwrite: true });
+    }
   });
-  $$(".menu a").forEach((a) => a.addEventListener("click", () => lenis?.start()));
 
   /* ---------------------------------------------------------
      CURSOR + MAGNETIC BUTTONS
