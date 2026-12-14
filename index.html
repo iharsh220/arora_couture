@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#fffdf7">
   <meta name="description" content="Explore Arora Couture’s bridal collections and bespoke occasion wear.">
   <title>Arora Couture | Grace in Every Thread</title>
+  <link rel="preload" as="image" href="assets/reference/hero-bride-hd.webp">
+  <link rel="preload" as="image" href="assets/reference/hero-atelier-hd.webp">
   <script>
     const page = document.documentElement;
     try {
@@ -13,19 +15,6 @@
       if (theme === 'light' || theme === 'dark') page.dataset.theme = theme;
     } catch {
       // The device preference remains active when storage is unavailable.
-    }
-
-    const dark = page.dataset.theme === 'dark' ||
-      (!page.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-    const heroImages = dark
-      ? ['assets/emerald-atelier.webp']
-      : ['assets/reference/hero-bride-hd.webp', 'assets/reference/hero-atelier-hd.webp'];
-    for (const src of heroImages) {
-      const preload = document.createElement('link');
-      preload.rel = 'preload';
-      preload.as = 'image';
-      preload.href = src;
-      document.head.append(preload);
     }
 
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -93,7 +82,6 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art hero-emerald" aria-hidden="true"></div>
       <div class="hero-art bride" aria-hidden="true"></div>
       <div class="hero-art atelier" aria-hidden="true"></div>
       <div class="hero-copy">

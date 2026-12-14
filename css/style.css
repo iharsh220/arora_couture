@@ -12,7 +12,6 @@
   --gold-ink: light-dark(#fffdf1, #12241b);
   --gold-top: light-dark(#936021, #ffe3a8);
   --gold-bottom: light-dark(#634117, #c19955);
-  --photo-tone: light-dark(#fff, #b4c8ab);
   --loader-center: light-dark(#fffef8, #224a35);
   --loader-edge: light-dark(#eddbad, #081911);
   --loader-thread: light-dark(#8c561d, #dea653);
@@ -24,10 +23,6 @@
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
-:root[data-theme="dark"] { --emerald-art: block; --cream-art: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { --emerald-art: block; --cream-art: none; }
-}
 * { box-sizing: border-box; }
 body { margin: 0; }
 html { scroll-behavior: smooth; }
@@ -136,13 +131,10 @@ i svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   padding: 1vw 0 4vw; text-align: center;
   background: radial-gradient(ellipse at 53% 38%,var(--paper) 10%,var(--cream) 52%,var(--surface) 100%);
 }
-.hero-art { position: absolute; inset-block: 0; z-index: -1; background-repeat: no-repeat; background-size: 100% 100%; }
-.hero-emerald {
-  display: var(--emerald-art, none); inset: 0; background-size: cover; background-position: center;
-  background-image: linear-gradient(90deg,transparent 24%,#0b251b4a 40% 60%,transparent 77%), url("../assets/emerald-atelier.webp");
-  mask-image: linear-gradient(#000 88%,transparent);
+.hero-art {
+  position: absolute; inset-block: 0; z-index: -1; background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
-.bride, .atelier { display: var(--cream-art, block); }
 .bride { left: 0; width: 43.85%; background-image: url("../assets/reference/hero-bride-hd.webp"); mask-image: linear-gradient(90deg,#000 78%,transparent 93%); }
 .atelier { right: 0; width: 33%; background-image: url("../assets/reference/hero-atelier-hd.webp"); mask-image: linear-gradient(90deg,transparent,#000 20%); }
 .hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2.2vw; background: var(--cream); clip-path: ellipse(52% 100% at 50% 100%); z-index: -1; }
@@ -200,7 +192,7 @@ h1 { padding-top: .3em; background: radial-gradient(ellipse,var(--line-strong),t
   border-top: 1px solid var(--line);
   background: radial-gradient(ellipse,var(--paper) 12%,var(--surface));
 }
-.bespoke::before, .bespoke::after, .process::before, .process::after, .social::before, .contact::before, .contact::after { content: ""; position: absolute; z-index: -1; inset-block: 0; background-repeat: no-repeat; background-size: 100% 100%; background-color: var(--photo-tone); background-blend-mode: multiply; pointer-events: none; }
+.bespoke::before, .bespoke::after, .process::before, .process::after, .social::before, .contact::before, .contact::after { content: ""; position: absolute; z-index: -1; inset-block: 0; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
 .bespoke { min-height: 21.2vw; padding: clamp(1.05rem, 2vw, 2.2rem) 13.5% 2.1vw 35%; }
 .bespoke::before { left: 0; width: 35.1%; background-image: url("../assets/reference/sketch-hd.webp"); mask-image: linear-gradient(90deg,#000 84%,transparent); }
 .bespoke::after { right: 0; width: 17%; background-image: url("../assets/reference/embroidery-hd.webp"); mask-image: linear-gradient(90deg,transparent,#000 33%); }
@@ -268,10 +260,6 @@ dialog input, dialog select, dialog textarea { display: block; width: 100%; marg
 @media (max-width: 620px) {
   .hero { align-items: end; min-height: auto; padding: clamp(14rem,62vw,23rem) 1rem 1.65rem; }
   .hero-art { height: clamp(15.7rem,69vw,25rem); }
-  .hero-emerald {
-    background-image: linear-gradient(0deg,var(--cream),transparent 31%),url("../assets/emerald-atelier.webp");
-    background-size: 100% 38.48vw, 100% auto; background-position: center top;
-  }
   .bride { width: 71%; mask-image: linear-gradient(90deg,#000 64%,transparent 92%); }
   .atelier { width: 47%; }
   .hero::after { inset: auto 0 0; height: auto; top: clamp(12rem,54vw,20.8rem); clip-path: none; background: linear-gradient(transparent,var(--cream) 3.5rem); }
