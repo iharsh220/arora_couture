@@ -40,8 +40,8 @@ i svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   background: radial-gradient(ellipse at 53% 38%,#fff5e4 10%,#f7e4ca 49%,#d3ab79 100%);
 }
 .hero-art { position: absolute; inset-block: 0; z-index: -1; background-repeat: no-repeat; background-size: 100% 100%; }
-.bride { left: 0; width: 43.85%; background-image: url("../assets/reference/hero-bride.webp"); mask-image: linear-gradient(90deg,#000 78%,transparent 93%); }
-.atelier { right: 0; width: 33%; background-image: url("../assets/reference/hero-atelier.webp"); mask-image: linear-gradient(90deg,transparent,#000 20%); }
+.bride { left: 0; width: 43.85%; background-image: url("../assets/reference/hero-bride-hd.webp"); mask-image: linear-gradient(90deg,#000 78%,transparent 93%); }
+.atelier { right: 0; width: 33%; background-image: url("../assets/reference/hero-atelier-hd.webp"); mask-image: linear-gradient(90deg,transparent,#000 20%); }
 .hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2.2vw; background: var(--cream); clip-path: ellipse(52% 100% at 50% 100%); z-index: -1; }
 .hero-copy { position: relative; width: 36%; margin-left: 5%; }
 .seal { width: clamp(95px,15.6vw,270px); height: auto; display: block; margin: auto; clip-path: ellipse(49% 49%); }
@@ -63,24 +63,32 @@ h1 { padding-top: .3em; background: radial-gradient(ellipse,#b18634,transparent 
 .intro::before { content: "✦"; display: block; color: #a8792c; line-height: 1; font-size: .77em; margin-bottom: .3em; }
 .collections { text-align: center; padding: .18vw 5.85% 2.1vw; background: radial-gradient(ellipse,#fff9ef,var(--cream)); }
 .collection-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .55vw; }
-.collection-card { position: relative; isolation: isolate; display: grid; align-items: end; overflow: hidden; aspect-ratio: .86; border-radius: .8em; text-align: left; background: #51331d; color: #fff8ec; }
-.collection-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .25s ease; }
-.collection-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 52%,#31190725 65%,#321b0be8); }
-.collection-card:hover img { transform: scale(1.06); }
-.collection-card > span { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: .25em; padding: .8em 1em; font-size: clamp(.9rem,1.45vw,1.55rem); line-height: 1.05; }
+.collection-card {
+  position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(0,1fr) auto;
+  overflow: hidden; aspect-ratio: .72; border: 1px solid #b9925666; border-radius: .8em;
+  box-shadow: 0 .35rem 1.1rem #4c2c121a; text-align: left; background: #321d13; color: #fff8ec;
+}
+.collection-card img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center; background: #241711; }
+.collection-card:is([data-look="bridal"], [data-look="mehendi"], [data-look="reception"]) img { object-fit: fill; }
+.collection-card > span {
+  display: flex; align-items: center; justify-content: space-between; gap: .25em;
+  min-height: 3.4em; padding: .55em .85em; background: #321d13;
+  font-size: clamp(.9rem,1.45vw,1.55rem); line-height: 1.05;
+}
+.collection-card:hover > span { background: #4b2b17; }
 .collection-card b { display: grid; place-items: center; border: 1px solid #eac47e; border-radius: 50%; color: #ffe3a6; width: 1.22em; height: 1.22em; flex: none; font-weight: 400; }
 .bespoke, .process, .social, .contact { position: relative; isolation: isolate; text-align: center; background: radial-gradient(ellipse,#fff8ed 12%,#f5e1c7); }
 .bespoke::before, .bespoke::after, .process::before, .process::after, .social::before, .contact::before, .contact::after { content: ""; position: absolute; z-index: -1; inset-block: 0; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
 .bespoke { min-height: 21.2vw; padding: .4vw 13.5% 2.1vw 35%; }
-.bespoke::before { left: 0; width: 35.1%; background-image: url("../assets/reference/sketch.webp"); mask-image: linear-gradient(90deg,#000 84%,transparent); }
-.bespoke::after { right: 0; width: 17%; background-image: url("../assets/reference/embroidery.webp"); mask-image: linear-gradient(90deg,transparent,#000 33%); }
+.bespoke::before { left: 0; width: 35.1%; background-image: url("../assets/reference/sketch-hd.webp"); mask-image: linear-gradient(90deg,#000 84%,transparent); }
+.bespoke::after { right: 0; width: 17%; background-image: url("../assets/reference/embroidery-hd.webp"); mask-image: linear-gradient(90deg,transparent,#000 33%); }
 .bespoke .intro { margin-bottom: 1.05em; }
 .services, .steps { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
 .services li, .steps li { line-height: 1.12; font-size: clamp(.8rem,1.24vw,1.28rem); }
 .services li + li { border-left: 1px solid #c5a779; }
 .services i, .steps i { display: flex; justify-content: center; font-size: clamp(1.55rem,2.9vw,3rem); color: var(--gold); margin-bottom: .22em; }
 .process { min-height: 14.6vw; padding: .65vw 12% 2vw; }
-.process::before, .process::after { left: 0; width: 16%; background-image: url("../assets/reference/silk.webp"); mask-image: linear-gradient(90deg,#000 38%,transparent); }
+.process::before, .process::after { left: 0; width: 16%; background-image: url("../assets/reference/silk-hd.webp"); mask-image: linear-gradient(90deg,#000 38%,transparent); }
 .process::after { left: auto; right: 0; transform: scaleX(-1); }
 .steps { margin-top: .65vw; }
 .steps li { position: relative; }
@@ -88,7 +96,7 @@ h1 { padding-top: .3em; background: radial-gradient(ellipse,#b18634,transparent 
 .steps li > span { background: #fbefdb; border: 1px solid #d8ba85; border-radius: 50%; width: 4em; height: 4em; display: grid; place-items: center; margin: 0 auto .32em; }
 .steps i { margin: 0; font-size: 2.1em; }
 .social { min-height: 18.3vw; padding: .65vw 13% 2vw 24.5%; }
-.social::before { left: 0; width: 24.4%; background-image: url("../assets/reference/social.webp"); mask-image: linear-gradient(90deg,#000 92%,transparent); }
+.social::before { left: 0; width: 24.4%; background-image: url("../assets/reference/social-hd.webp"); mask-image: linear-gradient(90deg,#000 92%,transparent); }
 .social .ruled, .social .intro { position: relative; left: -5.75vw; }
 .social-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .55vw; }
 .social-grid a { display: grid; justify-items: center; align-content: center; padding: .42em .12em; border: 1px solid #d5b78588; border-radius: .75em; background: #fffaed80; font-size: clamp(.76rem,1.15vw,1.2rem); }
@@ -96,8 +104,8 @@ h1 { padding-top: .3em; background: radial-gradient(ellipse,#b18634,transparent 
 .social-grid small { font-size: .84em; max-width: 100%; overflow-wrap: anywhere; }
 .social-grid a:hover { border-color: var(--gold); }
 .contact { min-height: 18vw; padding: .9vw 36% 2.2vw 17%; }
-.contact::before { left: 0; width: 18%; background-image: url("../assets/reference/flowers.webp"); mask-image: linear-gradient(90deg,#000 75%,transparent); }
-.contact::after { right: 0; width: 38.5%; background-image: url("../assets/reference/boutique.webp"); mask-image: linear-gradient(90deg,transparent,#000 20%); }
+.contact::before { left: 0; width: 18%; background-image: url("../assets/reference/flowers-hd.webp"); mask-image: linear-gradient(90deg,#000 75%,transparent); }
+.contact::after { right: 0; width: 38.5%; background-image: url("../assets/reference/boutique-hd.webp"); mask-image: linear-gradient(90deg,transparent,#000 20%); }
 .contact-copy { position: relative; }
 .contact address { display: flex; justify-content: center; gap: .9em; font-style: normal; font-size: clamp(.73rem,1.04vw,1.13rem); margin: 0 auto 1.15em; }
 .contact address a { white-space: nowrap; }
@@ -149,8 +157,7 @@ dialog input, dialog select, dialog textarea { display: block; width: 100%; marg
   .desktop-break { display: none; }
   .collections { padding: .6rem 5% 1.3rem; }
   .collection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
-  .collection-card:last-child { grid-column: span 2; aspect-ratio: 2.3; }
-  .collection-card:last-child img { object-position: center 36%; }
+  .collection-card:last-child { grid-column: 1 / -1; width: calc((100% - .55rem) / 2); justify-self: center; }
   .collection-card > span { font-size: 1rem; }
   .bespoke, .process, .social, .contact { padding: 1.35rem 5%; }
   .bespoke { padding-top: clamp(7.25rem,32vw,11rem); }
