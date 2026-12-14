@@ -3,15 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcf0df">
+  <meta name="theme-color" content="#fffdf7">
   <meta name="description" content="Explore Arora Couture’s bridal collections and bespoke occasion wear.">
   <title>Arora Couture | Grace in Every Thread</title>
-  <link rel="preload" as="image" href="assets/reference/hero-bride-hd.webp">
-  <link rel="preload" as="image" href="assets/reference/hero-atelier-hd.webp">
   <script>
+    const page = document.documentElement;
+    try {
+      const theme = localStorage.getItem('arora-couture-theme');
+      if (theme === 'light' || theme === 'dark') page.dataset.theme = theme;
+    } catch {
+      // The device preference remains active when storage is unavailable.
+    }
+
+    const dark = page.dataset.theme === 'dark' ||
+      (!page.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const heroImages = dark
+      ? ['assets/emerald-atelier.webp']
+      : ['assets/reference/hero-bride-hd.webp', 'assets/reference/hero-atelier-hd.webp'];
+    for (const src of heroImages) {
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.href = src;
+      document.head.append(preload);
+    }
+
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
         !location.hash && document.visibilityState === 'visible') {
-      document.documentElement.classList.add('opening');
+      page.classList.add('opening');
     }
   </script>
   <link rel="stylesheet" href="css/style.css">
@@ -20,15 +39,23 @@
 <body>
   <div class="opening-screen" aria-hidden="true">
     <div class="opening-sketch">
-      <img class="sketch-seal brand-seal" src="assets/reference/seal-hd.webp" alt="" width="160" height="151">
+      <div class="sketch-medallion"><img class="sketch-seal" src="assets/reference/seal-hd.webp" alt="" width="160" height="151"></div>
       <svg viewBox="0 0 280 310" focusable="false">
         <defs>
+          <linearGradient id="sketch-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="85">
+            <stop offset="0" class="sketch-gold-base"/>
+            <stop offset=".35" class="sketch-gold-middle"/>
+            <stop offset=".5" class="sketch-gold-glint"/>
+            <stop offset=".65" class="sketch-gold-middle"/>
+            <stop offset="1" class="sketch-gold-base"/>
+            <animateTransform attributeName="gradientTransform" type="translate" from="-195 0" to="125 0" begin=".12s" dur=".83s" fill="freeze"/>
+          </linearGradient>
           <path id="sketch-flower" d="M0 0C-7-2-7-8-3-7Q0-6 0 0C2-7 8-7 7-3Q6 0 0 0C7 2 7 8 3 7Q0 6 0 0C-2 7-8 7-7 3Q-6 0 0 0Z"/>
         </defs>
         <path class="sketch-guides" d="M140 4v294M67 59h146M67 118h146M28 278h224M71 54v10m138-10v10M27 273v10m226-10v10"/>
-        <path class="sketch-outline" pathLength="1" d="M140 74Q123 55 113 40L91 48Q80 52 74 74L57 114l19 10 24-35 16 28C107 151 79 197 36 270q20 18 47 9 22 16 57 6 34 10 57-6 28 9 47-9c-44-74-71-119-80-153l16-28 24 35 19-10-17-40q-6-22-17-26l-22-8q-10 15-27 34Z"/>
-        <path class="sketch-seams" pathLength="1" d="M101 89q16 17 39 25 22-8 40-25M116 117q24 13 48 0M130 128q-9 68-47 151m67-151q9 68 47 151M140 137v148M49 253q34 20 91 16 58 4 91-16M62 107l21 11m114 0 21-11"/>
-        <g class="sketch-embroidery">
+        <path class="sketch-outline" stroke="url(#sketch-gold)" pathLength="1" d="M140 74Q123 55 113 40L91 48Q80 52 74 74L57 114l19 10 24-35 16 28C107 151 79 197 36 270q20 18 47 9 22 16 57 6 34 10 57-6 28 9 47-9c-44-74-71-119-80-153l16-28 24 35 19-10-17-40q-6-22-17-26l-22-8q-10 15-27 34Z"/>
+        <path class="sketch-seams" stroke="url(#sketch-gold)" pathLength="1" d="M101 89q16 17 39 25 22-8 40-25M116 117q24 13 48 0M130 128q-9 68-47 151m67-151q9 68 47 151M140 137v148M49 253q34 20 91 16 58 4 91-16M62 107l21 11m114 0 21-11"/>
+        <g class="sketch-embroidery" stroke="url(#sketch-gold)">
           <path d="M140 125c-1 48-25 82-67 124m67-124c1 48 25 82 67 124M81 257q29-7 59 6 30-13 59-6"/>
           <use href="#sketch-flower" transform="translate(140 143) scale(.65)"/>
           <use href="#sketch-flower" transform="translate(124 181) scale(.72)"/>
@@ -52,12 +79,21 @@
     <div class="header-actions">
       <button class="icon-button" data-open="search" aria-label="Search collections"><i data-icon="search"></i></button>
       <button class="icon-button" data-open="saved" aria-label="Saved collections"><i data-icon="heart"></i></button>
+      <details class="theme-picker">
+        <summary class="icon-button" aria-label="Change color theme. Current: System" title="System theme"><i data-icon="system"></i></summary>
+        <div class="theme-options" role="group" aria-label="Color theme">
+          <button class="icon-button" type="button" data-theme-choice="system" aria-label="System theme" title="System theme" aria-pressed="true"><i data-icon="system"></i></button>
+          <button class="icon-button" type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme" aria-pressed="false"><i data-icon="light"></i></button>
+          <button class="icon-button" type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><i data-icon="dark"></i></button>
+        </div>
+      </details>
       <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle menu"><i data-icon="menu"></i></button>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art hero-emerald" aria-hidden="true"></div>
       <div class="hero-art bride" aria-hidden="true"></div>
       <div class="hero-art atelier" aria-hidden="true"></div>
       <div class="hero-copy">
@@ -66,7 +102,6 @@
         <p>Where individuality meets timeless elegance.<br>Discover bespoke creations crafted with passion,<br class="desktop-break"> precision and an eye for every detail.</p>
         <div class="hero-actions">
           <a class="button gold" href="#collection">Explore Collections <span aria-hidden="true">›</span></a>
-          <button class="button outline journey" data-open="film"><span aria-hidden="true">▶</span> Watch Our Journey</button>
         </div>
       </div>
     </section>
@@ -152,9 +187,6 @@
     <div class="panel-body"></div>
   </dialog>
 
-  <template id="film">
-    <video controls playsinline preload="none" poster="assets/hero-poster.jpg" src="assets/hero.mp4"></video>
-  </template>
   <template id="search">
     <label for="collection-search">Find a collection</label>
     <input id="collection-search" type="search" placeholder="Search by name" autocomplete="off">

@@ -17,6 +17,9 @@ if (opening.classList.contains('opening')) {
 }
 
 const icons = {
+  system: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+  light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  dark: '<path d="M21 13.2A9 9 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
   heart: '<path d="M12 21 4 13C-2 7 6 1 12 7c6-6 14 0 8 6z"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
@@ -37,6 +40,56 @@ const icons = {
 document.querySelectorAll('[data-icon]').forEach((icon) => {
   icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[icon.dataset.icon]}</svg>`;
 });
+
+const themePicker = document.querySelector('.theme-picker');
+const themeSummary = themePicker.querySelector('summary');
+const themeChoices = [...themePicker.querySelectorAll('[data-theme-choice]')];
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+const themeStorageKey = 'arora-couture-theme';
+
+function syncThemeColor() {
+  themeColor.content = getComputedStyle(document.documentElement).backgroundColor;
+}
+
+function syncThemePicker() {
+  const activeMode = document.documentElement.dataset.theme || 'system';
+  const activeChoice = themeChoices.find((choice) => choice.dataset.themeChoice === activeMode);
+  themeChoices.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === activeChoice)));
+  const label = activeChoice.getAttribute('aria-label');
+  themeSummary.replaceChildren(activeChoice.firstElementChild.cloneNode(true));
+  themeSummary.setAttribute('aria-label', `Change color theme. Current: ${label}`);
+  themeSummary.title = label;
+  syncThemeColor();
+}
+
+themeChoices.forEach((choice) => {
+  choice.addEventListener('click', () => {
+    const mode = choice.dataset.themeChoice;
+    if (mode === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = mode;
+
+    try {
+      if (mode === 'system') localStorage.removeItem(themeStorageKey);
+      else localStorage.setItem(themeStorageKey, mode);
+    } catch {
+      // The selected theme still applies to the current page.
+    }
+    syncThemePicker();
+    themePicker.open = false;
+    themeSummary.focus();
+  });
+});
+document.addEventListener('click', (event) => {
+  if (!themePicker.contains(event.target)) themePicker.open = false;
+});
+themePicker.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !themePicker.open) return;
+  themePicker.open = false;
+  themeSummary.focus();
+});
+deviceTheme.addEventListener('change', syncThemeColor);
+syncThemePicker();
 
 const details = {
   bridal: ['lehenga.jpg', 'Hand-embellished silhouettes for the wedding ceremony.'],
@@ -145,7 +198,6 @@ document.addEventListener('click', (event) => {
   }
 
   const action = event.target.closest('[data-open]')?.dataset.open;
-  if (action === 'film') showPanel('Watch Our Journey', 'film');
   if (action === 'enquiry') {
     showPanel('Enquire Now', 'enquiry');
     panelBody.querySelector('input').focus();
