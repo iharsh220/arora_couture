@@ -6,12 +6,46 @@
   <meta name="theme-color" content="#fcf0df">
   <meta name="description" content="Explore Arora Couture’s bridal collections and bespoke occasion wear.">
   <title>Arora Couture | Grace in Every Thread</title>
+  <link rel="preload" as="image" href="assets/reference/hero-bride-hd.webp">
+  <link rel="preload" as="image" href="assets/reference/hero-atelier-hd.webp">
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !location.hash && document.visibilityState === 'visible') {
+      document.documentElement.classList.add('opening');
+    }
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <div class="opening-screen" aria-hidden="true">
+    <div class="opening-sketch">
+      <img class="sketch-seal brand-seal" src="assets/reference/seal-hd.webp" alt="" width="160" height="151">
+      <svg viewBox="0 0 280 310" focusable="false">
+        <defs>
+          <path id="sketch-flower" d="M0 0C-7-2-7-8-3-7Q0-6 0 0C2-7 8-7 7-3Q6 0 0 0C7 2 7 8 3 7Q0 6 0 0C-2 7-8 7-7 3Q-6 0 0 0Z"/>
+        </defs>
+        <path class="sketch-guides" d="M140 4v294M67 59h146M67 118h146M28 278h224M71 54v10m138-10v10M27 273v10m226-10v10"/>
+        <path class="sketch-outline" pathLength="1" d="M140 74Q123 55 113 40L91 48Q80 52 74 74L57 114l19 10 24-35 16 28C107 151 79 197 36 270q20 18 47 9 22 16 57 6 34 10 57-6 28 9 47-9c-44-74-71-119-80-153l16-28 24 35 19-10-17-40q-6-22-17-26l-22-8q-10 15-27 34Z"/>
+        <path class="sketch-seams" pathLength="1" d="M101 89q16 17 39 25 22-8 40-25M116 117q24 13 48 0M130 128q-9 68-47 151m67-151q9 68 47 151M140 137v148M49 253q34 20 91 16 58 4 91-16M62 107l21 11m114 0 21-11"/>
+        <g class="sketch-embroidery">
+          <path d="M140 125c-1 48-25 82-67 124m67-124c1 48 25 82 67 124M81 257q29-7 59 6 30-13 59-6"/>
+          <use href="#sketch-flower" transform="translate(140 143) scale(.65)"/>
+          <use href="#sketch-flower" transform="translate(124 181) scale(.72)"/>
+          <use href="#sketch-flower" transform="translate(156 181) scale(.72)"/>
+          <use href="#sketch-flower" transform="translate(102 215)"/>
+          <use href="#sketch-flower" transform="translate(178 215)"/>
+          <use href="#sketch-flower" transform="translate(76 248) scale(.8)"/>
+          <use href="#sketch-flower" transform="translate(204 248) scale(.8)"/>
+        </g>
+      </svg>
+      <span class="sketch-wordmark">Arora Couture</span>
+    </div>
+  </div>
   <header class="site-header" id="top">
-    <a class="wordmark" href="#top">Arora Couture</a>
+    <a class="wordmark" href="#top" aria-label="Arora Couture home">
+      <img class="brand-seal" src="assets/reference/seal-hd.webp" alt="" width="160" height="151">
+    </a>
     <nav class="navigation" id="navigation" aria-label="Main navigation">
       <a class="current" href="#top">Home</a><a href="#collection">Collections <span aria-hidden="true">⌄</span></a><a href="#craft">Bespoke Designing</a><a href="#process">About</a><a href="#social">Social Media</a><a href="#appointment">Contact</a>
     </nav>
@@ -27,7 +61,7 @@
       <div class="hero-art bride" aria-hidden="true"></div>
       <div class="hero-art atelier" aria-hidden="true"></div>
       <div class="hero-copy">
-        <img class="seal" src="assets/reference/seal-hd.webp" alt="Arora Couture" width="160" height="151" fetchpriority="high">
+        <img class="seal brand-seal" src="assets/reference/seal-hd.webp" alt="Arora Couture" width="160" height="151" fetchpriority="high">
         <h1 id="hero-title">Grace in Every Thread.</h1>
         <p>Where individuality meets timeless elegance.<br>Discover bespoke creations crafted with passion,<br class="desktop-break"> precision and an eye for every detail.</p>
         <div class="hero-actions">

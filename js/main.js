@@ -1,3 +1,21 @@
+const opening = document.documentElement;
+if (opening.classList.contains('opening')) {
+  const closeOpening = () => {
+    if (!opening.classList.contains('opening')) return;
+    opening.classList.replace('opening', 'opening-reveal');
+    document.removeEventListener('focusin', closeOpening);
+  };
+  const heroPhotos = [...document.querySelectorAll('link[rel="preload"][as="image"]')];
+  const photosReady = Promise.allSettled(heroPhotos.map((link) => {
+    const image = new Image();
+    image.src = link.href;
+    return image.decode();
+  }));
+  const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+  document.addEventListener('focusin', closeOpening, { once: true });
+  Promise.race([Promise.all([photosReady, wait(980)]), wait(1450)]).then(closeOpening);
+}
+
 const icons = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
   heart: '<path d="M12 21 4 13C-2 7 6 1 12 7c6-6 14 0 8 6z"/>',
