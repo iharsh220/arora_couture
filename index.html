@@ -1,345 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arora Couture — Indian Bridal &amp; Haute Couture</title>
-  <meta name="description" content="Arora Couture — handcrafted Indian bridal couture, lehengas, sarees and reception gowns. Bespoke design, hand embroidery and personal fittings." />
-  <meta name="theme-color" content="#0f0709" />
-  <script>
-    /* Start at the hero on reload, including when the URL has a section link. */
-    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
-      const previousRestoration = history.scrollRestoration;
-      history.scrollRestoration = "manual";
-      if (location.hash) {
-        history.replaceState(history.state, "", location.pathname + location.search);
-      }
-      window.scrollTo(0, 0);
-      window.addEventListener("pageshow", () => {
-        window.scrollTo(0, 0);
-        setTimeout(() => {
-          history.scrollRestoration = previousRestoration;
-          if (window.gsap && window.ScrollTrigger) {
-            window.ScrollTrigger.clearScrollMemory(previousRestoration);
-          }
-        }, 0);
-      }, { once: true });
-    }
-
-    /* set theme before paint: saved choice, else follow the system */
-    (function () {
-      var t = localStorage.getItem("ac-theme");
-      if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", t);
-    })();
-  </script>
-  <link rel="preload" as="image" href="assets/atelier.jpg" fetchpriority="high" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf0df">
+  <meta name="description" content="Explore Arora Couture’s bridal collections and bespoke occasion wear.">
+  <title>Arora Couture | Grace in Every Thread</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
-<body class="is-loading">
-
-  <!-- ============ LOADER ============ -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__backdrop"></div>
-    <div class="loader__edge"></div>
-    <div class="loader__inner">
-      <svg class="loader__mono" viewBox="0 0 120 120" fill="none">
-        <path class="mono-trace" d="M6 143 V60 A54 54 0 0 1 114 60 V143" />
-        <circle class="mono-ring" cx="60" cy="60" r="54" />
-        <circle class="mono-ring mono-ring--in" cx="60" cy="60" r="49" />
-        <path class="mono-a" d="M36 88 L60 28 L84 88" />
-        <path class="mono-thread" d="M22 70 C 40 56, 52 74, 60 64 S 86 52, 98 66" />
-        <circle class="mono-bead" cx="60" cy="22" r="2.4" />
-      </svg>
-      <div class="loader__word">
-        <span class="lw-main"><span>A</span><span>R</span><span>O</span><span>R</span><span>A</span></span>
-        <span class="lw-sub">C O U T U R E</span>
-      </div>
-      <div class="loader__bar"><i></i></div>
-    </div>
-    <div class="loader__foot">
-      <span class="loader__tag">Haute Couture · Bridal · Bespoke</span>
-      <span class="loader__count"><b id="loaderCount">000</b><small>%</small></span>
-    </div>
-  </div>
-
-  <!-- ============ CURSOR ============ -->
-  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>View</span></div></div>
-
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" data-magnetic>
-      <span class="nav__mono">A</span>
-      <span class="nav__name">Arora<em>Couture</em></span>
-    </a>
-    <nav class="nav__links">
-      <a href="#story">Story</a>
-      <a href="#collection">Collection</a>
-      <a href="#craft">Craft</a>
-      <a href="#process">Process</a>
+<body>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#top">Arora Couture</a>
+    <nav class="navigation" id="navigation" aria-label="Main navigation">
+      <a class="current" href="#top">Home</a><a href="#collection">Collections <span aria-hidden="true">⌄</span></a><a href="#craft">Bespoke Designing</a><a href="#process">About</a><a href="#social">Social Media</a><a href="#appointment">Contact</a>
     </nav>
-    <div class="nav__right">
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle light / dark mode" title="Light / Dark">
-        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-      </button>
-      <a href="#appointment" class="btn btn--ghost nav__cta" data-magnetic><span>Book Appointment</span></a>
-      <button class="nav__burger" id="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+    <div class="header-actions">
+      <button class="icon-button" data-open="search" aria-label="Search collections"><i data-icon="search"></i></button>
+      <button class="icon-button" data-open="saved" aria-label="Saved collections"><i data-icon="heart"></i></button>
+      <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle menu"><i data-icon="menu"></i></button>
     </div>
   </header>
 
-  <div class="menu" id="menu" inert data-lenis-prevent>
-    <nav>
-      <a href="#story"><small>01</small>Story</a>
-      <a href="#collection"><small>02</small>Collection</a>
-      <a href="#craft"><small>03</small>Craft</a>
-      <a href="#process"><small>04</small>Process</a>
-      <a href="#appointment"><small>05</small>Appointment</a>
-    </nav>
-  </div>
-
-  <div id="smooth">
-  <main id="top">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
-      <div class="hero__media">
-        <img class="hero__video" id="heroImg" src="assets/atelier.jpg" fetchpriority="high" decoding="async" alt="Red hand-embroidered saree and beaded gown on mannequins in the Arora Couture atelier" />
-        <div class="hero__shade"></div>
-        <canvas class="hero__dust" id="dust"></canvas>
-      </div>
-
-      <div class="hero__content">
-        <p class="eyebrow hero__eyebrow"><span class="line"></span>Atelier of Indian Bridal Couture</p>
-        <h1 class="hero__title">
-          <span class="hl"><span class="split">Woven in</span></span>
-          <span class="hl"><em class="split gold">Heritage,</em></span>
-          <span class="hl"><span class="split">Worn as Legacy</span></span>
-        </h1>
-        <div class="hero__bottom">
-          <p class="hero__text">Hand-embroidered lehengas, sarees and gowns — each one drawn, draped and stitched for a single bride, a single story.</p>
-          <div class="hero__actions">
-            <a href="#collection" class="btn btn--gold" data-magnetic><span>Explore Collection</span></a>
-            <a href="#appointment" class="link-arrow">Private Fitting <span>→</span></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero__scroll"><span>Scroll</span><i></i></div>
-      <div class="hero__side">Est. Arora Atelier — Made by Hand</div>
-    </section>
-
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Bridal</span><b>✦</b><span>Haldi</span><b>✦</b><span>Mehendi</span><b>✦</b><span>Sangeet</span><b>✦</b><span>Reception</span><b>✦</b><span>Cocktail</span><b>✦</b>
-        <span>Bridal</span><b>✦</b><span>Haldi</span><b>✦</b><span>Mehendi</span><b>✦</b><span>Sangeet</span><b>✦</b><span>Reception</span><b>✦</b><span>Cocktail</span><b>✦</b>
-      </div>
-    </div>
-
-    <!-- ============ STATEMENT ============ -->
-    <section class="statement">
-      <p class="eyebrow center"><span class="line"></span>The Arora Philosophy<span class="line"></span></p>
-      <p class="statement__text" id="statement">
-        Every Arora piece begins as a whisper of thread — a sketch, a colour, a memory. Months later it becomes an heirloom, carrying the hands of our karigars and the story of the woman who wears it.
-      </p>
-      <span class="script statement__sign">Arora Couture</span>
-    </section>
-
-    <!-- ============ STORY ============ -->
-    <section class="story" id="story">
-      <div class="story__media">
-        <div class="reveal-img" data-cursor="view">
-          <img src="assets/lehenga.jpg" loading="lazy" alt="Onion pink embellished lehenga ensemble on a mannequin in the atelier" />
-        </div>
-        <div class="story__badge">
-          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-            <text><textPath href="#circ">HANDCRAFTED • BESPOKE • HEIRLOOM • COUTURE • </textPath></text></svg>
-          <span>A</span>
-        </div>
-      </div>
-      <div class="story__text">
-        <p class="eyebrow"><span class="line"></span>Our Story</p>
-        <h2 class="title"><span class="split-lines">Inside the atelier, <em>time slows down.</em></span></h2>
-        <p class="fade-up">Between the velvet drapes of our studio, sketches become patterns and patterns become couture. Every sequin is placed by hand, every border is measured twice, and every drape is pinned on the form until it falls just right.</p>
-        <p class="fade-up">We design for the bride who wants something no one else will ever wear — rooted in Indian craft, refined with a modern silhouette.</p>
-        <div class="stats">
-          <div class="stat fade-up"><b data-count="100">0</b><span>%<br/>Hand Embroidered</span></div>
-          <div class="stat fade-up"><b data-count="1">0</b><span>:1<br/>Bespoke Fittings</span></div>
-          <div class="stat fade-up"><b data-count="300">0</b><span>+ hrs<br/>Per Bridal Piece</span></div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art bride" aria-hidden="true"></div>
+      <div class="hero-art atelier" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <img class="seal" src="assets/reference/seal.webp" alt="Arora Couture" width="160" height="151" fetchpriority="high">
+        <h1 id="hero-title">Grace in Every Thread.</h1>
+        <p>Where individuality meets timeless elegance.<br>Discover bespoke creations crafted with passion,<br class="desktop-break"> precision and an eye for every detail.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="#collection">Explore Collections <span aria-hidden="true">›</span></a>
+          <button class="button outline journey" data-open="film"><span aria-hidden="true">▶</span> Watch Our Journey</button>
         </div>
       </div>
     </section>
 
-    <!-- ============ COLLECTION (horizontal) ============ -->
-    <section class="collection" id="collection">
-      <div class="collection__track" id="hTrack" tabindex="0" aria-label="Collection looks">
-        <div class="collection__intro">
-          <p class="eyebrow"><span class="line"></span>The Collection</p>
-          <h2 class="title big">Five looks,<br/><em>five celebrations.</em></h2>
-          <p>From the first turmeric-yellow morning to the last dance of the reception — a wardrobe for every chapter of the wedding.</p>
-          <span class="hint"><span class="hint__desktop">Scroll to explore</span><span class="hint__touch">Swipe to explore</span><i>→</i></span>
-        </div>
-
-        <article class="look" data-cursor="view">
-          <div class="look__img"><div class="zoom"><img src="assets/haldi.jpg" alt="Golden yellow Haldi lehenga with embroidered dupatta" loading="lazy" /></div></div>
-          <div class="look__info"><span class="look__no">01</span><div><h3>Golden Haldi</h3><p>Mirror-work lehenga · Gota border</p></div></div>
-        </article>
-
-        <article class="look look--tall" data-cursor="view">
-          <div class="look__img"><div class="zoom"><img src="assets/reception.jpg" alt="Navy blue beaded bridal reception gown with ruffled train" loading="lazy" /></div></div>
-          <div class="look__info"><span class="look__no">02</span><div><h3>Midnight Reception</h3><p>Beaded mermaid gown · Tiered tulle</p></div></div>
-        </article>
-
-        <article class="look" data-cursor="view">
-          <div class="look__img"><div class="zoom"><img src="assets/lehenga.jpg" alt="Onion pink embellished lehenga ensemble with sheer dupatta" loading="lazy" /></div></div>
-          <div class="look__info"><span class="look__no">03</span><div><h3>Rose Embellished</h3><p>Sequin kurta · Shimmer lehenga</p></div></div>
-        </article>
-
-        <article class="look look--wide" data-cursor="view">
-          <div class="look__img"><div class="zoom"><img src="assets/cocktail.jpg" alt="Olive gold cocktail look with draped skirt and cape" loading="lazy" /></div></div>
-          <div class="look__info"><span class="look__no">04</span><div><h3>Olive Cocktail</h3><p>Layered drape skirt · Lace cape</p></div></div>
-        </article>
-
-        <article class="look look--wide" data-cursor="view">
-          <div class="look__img"><div class="zoom"><img src="assets/sangeet.jpg" alt="Onion pink sangeet couture look with detail close-ups" loading="lazy" /></div></div>
-          <div class="look__info"><span class="look__no">05</span><div><h3>Sangeet Blush</h3><p>Hand beadwork · Scalloped dupatta</p></div></div>
-        </article>
-
-        <div class="collection__end">
-          <h3 class="title">Your look<br/><em>isn't here yet.</em></h3>
-          <a href="#appointment" class="btn btn--gold" data-magnetic><span>Design Yours</span></a>
-        </div>
-      </div>
-      <div class="collection__progress"><i id="hProgress"></i></div>
-    </section>
-
-    <!-- ============ CRAFT ============ -->
-    <section class="craft" id="craft">
-      <div class="craft__head">
-        <p class="eyebrow"><span class="line"></span>The Craft</p>
-        <h2 class="title"><span class="split-lines">Details you feel <em>before you see.</em></span></h2>
-      </div>
-      <div class="craft__grid">
-        <div class="card">
-          <svg viewBox="0 0 48 48"><path d="M24 4 L28 20 L44 24 L28 28 L24 44 L20 28 L4 24 L20 20 Z" /></svg>
-          <h4>Zardozi &amp; Hand Embroidery</h4>
-          <p>Metallic thread, dabka and resham worked by hand in motifs drawn exclusively for you.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 48 48"><circle cx="24" cy="10" r="4"/><circle cx="12" cy="22" r="4"/><circle cx="36" cy="22" r="4"/><circle cx="24" cy="34" r="4"/><path d="M24 14 V30 M15 24 L21 32 M33 24 L27 32"/></svg>
-          <h4>Pearl &amp; Beadwork</h4>
-          <p>Cut-dana, pearls and crystals set stitch by stitch for a shimmer that moves with you.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 48 48"><path d="M10 6 C 16 18, 8 30, 14 42 M24 6 C 30 18, 22 30, 28 42 M38 6 C 44 18, 36 30, 42 42"/></svg>
-          <h4>Drape Engineering</h4>
-          <p>Sarees and dupattas pre-planned on the form, so every pleat falls exactly where it should.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 48 48"><path d="M6 30 H42 V38 H6 Z M10 30 V34 M16 30 V35 M22 30 V34 M28 30 V35 M34 30 V34 M38 30 V34"/><path d="M24 6 L24 24 M18 12 L24 6 L30 12"/></svg>
-          <h4>Bespoke Fit</h4>
-          <p>Personal measurements and multiple trial fittings until the silhouette is entirely yours.</p>
-        </div>
+    <section class="collections" id="collection" aria-labelledby="collection-title">
+      <h2 class="ruled" id="collection-title">Our Collections</h2>
+      <p class="intro">A curated range for every celebration, mood and occasion.</p>
+      <div class="collection-grid">
+        <a class="collection-card" href="#bridal" data-look="bridal"><img src="assets/reference/bridal.webp" alt=""><span>Bridal Couture <b aria-hidden="true">›</b></span></a>
+        <a class="collection-card" href="#mehendi" data-look="mehendi"><img src="assets/reference/mehendi.webp" alt=""><span>Mehendi &amp; Haldi <b aria-hidden="true">›</b></span></a>
+        <a class="collection-card" href="#reception" data-look="reception"><img src="assets/reference/reception.webp" alt=""><span>Reception Wear <b aria-hidden="true">›</b></span></a>
+        <a class="collection-card" href="#contemporary" data-look="contemporary"><img src="assets/reference/contemporary.webp" alt=""><span>Contemporary Designs <b aria-hidden="true">›</b></span></a>
+        <a class="collection-card" href="#bespoke" data-look="bespoke"><img src="assets/reference/bespoke.webp" alt=""><span>Bespoke Creations <b aria-hidden="true">›</b></span></a>
       </div>
     </section>
 
-    <!-- ============ FILM ============ -->
-    <section class="film">
-      <div class="film__frame" id="filmFrame">
-        <video src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted loop playsinline autoplay preload="none"></video>
-        <div class="film__shade"></div>
-        <blockquote class="film__quote">
-          <span class="script">Couture is</span>
-          <p>“not what you wear —<br/>it is how you are <em>remembered</em>.”</p>
-        </blockquote>
+    <section class="bespoke" id="craft" aria-labelledby="craft-title">
+      <div class="bespoke-copy">
+        <h2 id="craft-title">Bespoke Designing</h2>
+        <p class="intro">From concept to creation, we craft custom ensembles<br class="desktop-break"> that celebrate your unique style, story and occasion.</p>
+        <ul class="services">
+          <li><i data-icon="dress"></i>Personalized<br>Designs</li>
+          <li><i data-icon="fabric"></i>Curated<br>Fabrics</li>
+          <li><i data-icon="scissors"></i>Precision<br>Craftsmanship</li>
+          <li><i data-icon="gem"></i>Exclusive<br>Creations</li>
+          <li><i data-icon="calendar"></i>Occasion<br>Styling</li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============ PROCESS ============ -->
-    <section class="process" id="process">
-      <div class="process__head">
-        <p class="eyebrow"><span class="line"></span>The Journey</p>
-        <h2 class="title"><span class="split-lines">From first sketch <em>to final fitting.</em></span></h2>
-      </div>
-      <div class="process__list">
-        <div class="process__line"><i id="processLine"></i></div>
-        <div class="step"><span class="step__no">01</span><div><h4>Consultation</h4><p>We meet, talk through your functions, colours, inspirations and the feeling you want to carry.</p></div></div>
-        <div class="step"><span class="step__no">02</span><div><h4>Sketch &amp; Swatch</h4><p>Hand-drawn sketches, fabric swatches and embroidery samples — refined until you love every line.</p></div></div>
-        <div class="step"><span class="step__no">03</span><div><h4>Handcrafting</h4><p>Our karigars bring it to life over weeks of embroidery, beadwork and finishing.</p></div></div>
-        <div class="step"><span class="step__no">04</span><div><h4>Fitting &amp; Delivery</h4><p>Trial fittings, final adjustments and a beautifully packed heirloom, ready for your day.</p></div></div>
+    <section class="process" id="process" aria-labelledby="process-title">
+      <h2 class="ruled" id="process-title">Our Process</h2>
+      <ol class="steps">
+        <li><span><i data-icon="chat"></i></span>Consultation<br>&amp; Style Brief</li>
+        <li><span><i data-icon="pen"></i></span>Design<br>Concept</li>
+        <li><span><i data-icon="fabric"></i></span>Fabric<br>Curation</li>
+        <li><span><i data-icon="scissors"></i></span>Crafting<br>&amp; Fittings</li>
+        <li><span><i data-icon="dress"></i></span>Final Creation<br>&amp; Styling</li>
+      </ol>
+    </section>
+
+    <section class="social" id="social" aria-labelledby="social-title">
+      <h2 class="ruled" id="social-title">Stay Connected</h2>
+      <p class="intro">Follow Arora Couture across your favorite platforms<br class="desktop-break"> for new collections, behind-the-scenes, styling ideas and more.</p>
+      <div class="social-grid">
+        <a href="https://www.instagram.com/aroracouture24/"><i data-icon="instagram"></i>Instagram<small>@aroracouture24</small></a>
+        <a href="https://www.facebook.com/aroracouture"><strong aria-hidden="true">f</strong>Facebook<small>@aroracouture</small></a>
+        <a href="https://www.pinterest.com/aroracouture24/"><strong aria-hidden="true">℘</strong>Pinterest<small>@aroracouture24</small></a>
+        <a href="https://x.com/AroraCouture"><strong aria-hidden="true">𝕏</strong>X<small>@AroraCouture</small></a>
+        <a href="https://www.threads.net/@aroracouture24"><strong aria-hidden="true">◎</strong>Threads<small>@aroracouture24</small></a>
+        <a href="https://www.youtube.com/@aroracouture"><i data-icon="video"></i>YouTube<small>@aroracouture</small></a>
       </div>
     </section>
 
-    <!-- ============ TESTIMONIALS ============ -->
-    <section class="words">
-      <p class="eyebrow center"><span class="line"></span>Kind Words<span class="line"></span></p>
-      <div class="words__slider" id="words">
-        <figure class="word is-active">
-          <blockquote>“The lehenga felt like it was made from my own memories. Every guest asked who designed it.”</blockquote>
-          <figcaption>— Client Name, Bride</figcaption>
-        </figure>
-        <figure class="word">
-          <blockquote>“They understood exactly what I wanted for my reception — elegant, modern, and still so Indian.”</blockquote>
-          <figcaption>— Client Name, Reception</figcaption>
-        </figure>
-        <figure class="word">
-          <blockquote>“Three fittings and the drape was perfect. I didn't have to adjust it once all night.”</blockquote>
-          <figcaption>— Client Name, Sangeet</figcaption>
-        </figure>
-      </div>
-      <div class="words__dots" id="wordsDots"><button class="is-active" aria-label="Testimonial 1"></button><button aria-label="Testimonial 2"></button><button aria-label="Testimonial 3"></button></div>
-    </section>
-
-    <!-- ============ APPOINTMENT ============ -->
-    <section class="appoint" id="appointment">
-      <div class="appoint__bg"><img src="assets/reception.jpg" alt="" loading="lazy" /></div>
-      <div class="appoint__wrap">
-        <div class="appoint__text">
-          <p class="eyebrow"><span class="line"></span>Private Appointment</p>
-          <h2 class="title big"><span class="split-lines">Let's begin <em>your story.</em></span></h2>
-          <p class="fade-up">Book a one-on-one consultation at the atelier. Bring your ideas, your mother's saree, a photo you love — we'll take it from there.</p>
-          <ul class="appoint__info fade-up">
-            <li><small>Atelier</small>Your Studio Address, City</li>
-            <li><small>Call / WhatsApp</small>+91 00000 00000</li>
-            <li><small>Email</small>hello@aroracouture.com</li>
-          </ul>
+    <section class="contact" id="appointment" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <h2 class="ruled" id="contact-title">Get in Touch</h2>
+        <p class="intro">For enquiries, consultations or custom orders,<br> we’d love to hear from you.</p>
+        <address>
+          <a href="tel:+919099201402"><i data-icon="phone"></i> +91 9099201402</a>
+          <a href="mailto:aroracouture24@gmail.com"><i data-icon="mail"></i> aroracouture24@gmail.com</a>
+          <a href="https://www.aroracouture.com"><i data-icon="globe"></i> www.aroracouture.com</a>
+        </address>
+        <div class="contact-actions">
+          <button class="button gold" data-open="enquiry">Enquire Now <span aria-hidden="true">›</span></button>
+          <a class="button outline" href="https://wa.me/919099201402"><i data-icon="chat"></i> Chat on WhatsApp</a>
         </div>
-        <form class="form" id="form">
-          <div class="field"><input id="f-name" type="text" required placeholder=" " /><label for="f-name">Your Name</label></div>
-          <div class="field"><input id="f-phone" type="tel" required placeholder=" " /><label for="f-phone">Phone / WhatsApp</label></div>
-          <div class="field-row">
-            <div class="field"><select id="f-occ" required><option value="" disabled selected hidden></option><option>Bridal</option><option>Reception</option><option>Sangeet</option><option>Haldi / Mehendi</option><option>Cocktail</option><option>Other</option></select><label for="f-occ">Occasion</label></div>
-            <div class="field"><input id="f-date" type="date" placeholder=" " /><label for="f-date" class="up">Event Date</label></div>
-          </div>
-          <div class="field"><textarea id="f-msg" rows="3" placeholder=" "></textarea><label for="f-msg">Tell us about your dream look</label></div>
-          <button type="submit" class="btn btn--gold btn--full" data-magnetic><span>Request Appointment</span></button>
-          <p class="form__ok" id="formOk">Thank you — we'll be in touch within 24 hours. ✦</p>
-        </form>
       </div>
     </section>
-
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="footer__top">
-      <div><span class="nav__mono">A</span><p>Indian bridal &amp; haute couture,<br/>handcrafted for one.</p></div>
-      <div><h5>Explore</h5><a href="#story">Story</a><a href="#collection">Collection</a><a href="#craft">Craft</a><a href="#process">Process</a></div>
-      <div><h5>Follow</h5><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">Facebook</a></div>
-      <div><h5>Visit</h5><p>By appointment only<br/>Mon – Sat · 11am – 8pm</p></div>
-    </div>
-    <h2 class="footer__big" aria-hidden="true"><span>Arora</span><em>Couture</em></h2>
-    <div class="footer__bottom"><span>© <span id="year"></span> Arora Couture. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top">Arora <small>Couture</small></a>
+    <nav aria-label="Footer navigation">
+      <a href="#top">Home</a><a href="#collection">Collections</a><a href="#craft">Bespoke Designing</a><a href="#process">About</a><a href="#social">Social Media</a><a href="#appointment">Contact</a>
+    </nav>
+    <div class="footer-social"></div>
   </footer>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <button class="icon-button close" aria-label="Close dialog">×</button>
+    <h2 id="panel-title"></h2>
+    <div class="panel-body"></div>
+  </dialog>
+
+  <template id="film">
+    <video controls playsinline preload="none" poster="assets/hero-poster.jpg" src="assets/hero.mp4"></video>
+  </template>
+  <template id="search">
+    <label for="collection-search">Find a collection</label>
+    <input id="collection-search" type="search" placeholder="Search by name" autocomplete="off">
+    <div class="results"></div>
+  </template>
+  <template id="enquiry">
+    <form class="enquiry-form">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Occasion<select name="occasion" required><option value="">Choose an occasion</option><option>Bridal</option><option>Mehendi / Haldi</option><option>Reception</option><option>Sangeet</option><option>Cocktail</option><option>Other</option></select></label>
+      <label>Event date<input name="date" type="date"></label>
+      <label>Tell us about your look<textarea name="details" rows="3"></textarea></label>
+      <button class="button gold" type="submit">Continue to WhatsApp</button>
+    </form>
+  </template>
 </body>
 </html>
