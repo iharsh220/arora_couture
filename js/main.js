@@ -1,19 +1,21 @@
-const opening = document.documentElement;
-if (opening.classList.contains('opening')) {
-  const closeOpening = () => {
-    if (!opening.classList.contains('opening')) return;
-    opening.classList.replace('opening', 'opening-reveal');
-    document.removeEventListener('focusin', closeOpening);
+// The CSS timeline ends on its own, even if this script is delayed.
+const opening = document.querySelector('.opening-screen');
+if (document.documentElement.classList.contains('opening')) {
+  const events = new AbortController();
+  const options = { signal: events.signal, passive: true };
+  const finish = () => {
+    document.documentElement.classList.remove('opening');
+    events.abort();
   };
-  const heroPhotos = [...document.querySelectorAll('link[rel="preload"][as="image"]')];
-  const photosReady = Promise.allSettled(heroPhotos.map((link) => {
-    const image = new Image();
-    image.src = link.href;
-    return image.decode();
-  }));
-  const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
-  document.addEventListener('focusin', closeOpening, { once: true });
-  Promise.race([Promise.all([photosReady, wait(980)]), wait(1450)]).then(closeOpening);
+
+  opening.addEventListener('animationend', (event) => {
+    if (event.target === opening) finish();
+  }, options);
+  opening.addEventListener('pointerdown', finish, options);
+  for (const name of ['keydown', 'focusin', 'wheel', 'scroll', 'visibilitychange']) {
+    document.addEventListener(name, finish, options);
+  }
+  if (getComputedStyle(opening).visibility === 'hidden') finish();
 }
 
 const icons = {

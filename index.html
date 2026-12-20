@@ -27,35 +27,72 @@
 </head>
 <body id="top">
   <div class="opening-screen" aria-hidden="true">
+    <div class="curtain"><div class="silk"></div></div>
+    <div class="curtain curtain-right"><div class="silk"></div></div>
     <div class="opening-sketch">
-      <div class="sketch-medallion"><img class="sketch-seal" src="assets/logo.webp" alt="" width="160" height="160"></div>
-      <svg viewBox="0 0 280 310" focusable="false">
+      <div class="sketch-medallion">
+        <img class="sketch-seal" src="assets/logo.webp" alt="" width="160" height="160" fetchpriority="high">
+      </div>
+      <svg class="gown" viewBox="0 0 440 300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false">
         <defs>
-          <linearGradient id="sketch-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="85">
-            <stop offset="0" class="sketch-gold-base"/>
-            <stop offset=".35" class="sketch-gold-middle"/>
-            <stop offset=".5" class="sketch-gold-glint"/>
-            <stop offset=".65" class="sketch-gold-middle"/>
-            <stop offset="1" class="sketch-gold-base"/>
-            <animateTransform attributeName="gradientTransform" type="translate" from="-195 0" to="125 0" begin=".12s" dur=".83s" fill="freeze"/>
+          <linearGradient id="thread" x1="0" y1="0" x2="1" y2=".3">
+            <stop stop-color="currentColor"/>
+            <stop offset=".23" class="thread-light"/>
+            <stop offset=".42" stop-color="currentColor"/>
+            <stop offset=".69" class="thread-light"/>
+            <stop offset=".91" stop-color="currentColor"/>
           </linearGradient>
-          <path id="sketch-flower" d="M0 0C-7-2-7-8-3-7Q0-6 0 0C2-7 8-7 7-3Q6 0 0 0C7 2 7 8 3 7Q0 6 0 0C-2 7-8 7-7 3Q-6 0 0 0Z"/>
+          <!-- One unbroken thread runs from the left flourish around the dress. -->
+          <path id="silhouette" pathLength="1" d="M4 263C37 237 65 284 101 260C119 248 95 235 90 249Q87 257 101 260
+            C133 218 176 148 192 94Q181 70 179 52L151 101L130 89L150 36Q153 26 165 22L189 12
+            Q192 24 220 44Q248 24 251 12L275 22Q287 26 290 36L310 89L289 101L261 52Q259 70 248 94
+            C264 148 307 218 339 260Q353 257 350 249C345 235 321 248 339 260C375 284 403 237 436 263"/>
+          <path id="hem" pathLength="1" d="M101 260Q116 274 140 272Q157 284 178 280Q220 294 262 280Q283 284 300 272Q324 274 339 260"/>
+          <path id="tailoring" pathLength="1" d="M180 52Q184 35 194 28M183 65Q195 83 220 88M192 94Q207 99 220 99
+            M195 104Q205 108 220 108M135 80L156 92M137 75L158 87M184 15Q188 31 220 52
+            M203 109Q182 211 140 272M213 110Q203 205 178 280M111 246Q153 267 220 269M114 241Q158 262 220 264"/>
+          <g id="bloom">
+            <path d="M0 0C-9-10 9-10 0 0C10-9 10 9 0 0C9 10-9 10 0 0C-10 9-10-9 0 0Z"/>
+            <circle r="1.4" fill="currentColor"/>
+          </g>
+          <g id="embroidery">
+            <path stroke-dasharray="1 4" d="M166 24Q176 27 181 52M188 67Q206 58 213 45M190 83Q207 93 220 93
+              M198 107Q156 203 117 238M208 113Q188 206 155 255M217 116Q212 197 196 261M110 252Q154 275 220 277"/>
+            <use href="#bloom" transform="translate(163 43) scale(.64)"/>
+            <use href="#bloom" transform="translate(197 70) scale(.74)"/>
+            <use href="#bloom" transform="translate(194 141) scale(.64)"/>
+            <use href="#bloom" transform="translate(176 181) scale(.8)"/>
+            <use href="#bloom" transform="translate(150 223)"/>
+            <use href="#bloom" transform="translate(207 170) scale(.73)"/>
+            <use href="#bloom" transform="translate(192 211)"/>
+            <use href="#bloom" transform="translate(174 243) scale(1.12)"/>
+            <path d="M128 247q2-21 14-25-1 18-14 25m12 4q9-17 20-17-4 15-20 17m52 11q-3-19 9-29 5 18-9 29"/>
+          </g>
+          <path id="glint" d="M0-11C1-2 2-1 8 0 2 1 1 2 0 11-1 2-2 1-8 0-2-1-1-2 0-11Z"/>
         </defs>
-        <path class="sketch-guides" d="M140 4v294M67 59h146M67 118h146M28 278h224M71 54v10m138-10v10M27 273v10m226-10v10"/>
-        <path class="sketch-outline" stroke="url(#sketch-gold)" pathLength="1" d="M140 74Q123 55 113 40L91 48Q80 52 74 74L57 114l19 10 24-35 16 28C107 151 79 197 36 270q20 18 47 9 22 16 57 6 34 10 57-6 28 9 47-9c-44-74-71-119-80-153l16-28 24 35 19-10-17-40q-6-22-17-26l-22-8q-10 15-27 34Z"/>
-        <path class="sketch-seams" stroke="url(#sketch-gold)" pathLength="1" d="M101 89q16 17 39 25 22-8 40-25M116 117q24 13 48 0M130 128q-9 68-47 151m67-151q9 68 47 151M140 137v148M49 253q34 20 91 16 58 4 91-16M62 107l21 11m114 0 21-11"/>
-        <g class="sketch-embroidery" stroke="url(#sketch-gold)">
-          <path d="M140 125c-1 48-25 82-67 124m67-124c1 48 25 82 67 124M81 257q29-7 59 6 30-13 59-6"/>
-          <use href="#sketch-flower" transform="translate(140 143) scale(.65)"/>
-          <use href="#sketch-flower" transform="translate(124 181) scale(.72)"/>
-          <use href="#sketch-flower" transform="translate(156 181) scale(.72)"/>
-          <use href="#sketch-flower" transform="translate(102 215)"/>
-          <use href="#sketch-flower" transform="translate(178 215)"/>
-          <use href="#sketch-flower" transform="translate(76 248) scale(.8)"/>
-          <use href="#sketch-flower" transform="translate(204 248) scale(.8)"/>
+        <use class="sketch-outline" href="#silhouette" stroke="url(#thread)"/>
+        <use class="thread-tip" href="#silhouette"/>
+        <use class="sketch-hem" href="#hem" stroke="url(#thread)"/>
+        <g class="sketch-seams">
+          <use href="#tailoring"/>
+          <use href="#tailoring" transform="translate(440) scale(-1 1)"/>
+        </g>
+        <g class="sketch-embroidery">
+          <use href="#embroidery"/>
+          <use href="#embroidery" transform="translate(440) scale(-1 1)"/>
+          <path d="M220 107v180" stroke-dasharray="1 4"/>
+          <use href="#bloom" transform="translate(220 67)"/>
+          <use href="#bloom" transform="translate(220 132) scale(.8)"/>
+          <use href="#bloom" transform="translate(220 192)"/>
+          <use href="#bloom" transform="translate(220 248) scale(1.3)"/>
+        </g>
+        <g class="sketch-glints" stroke="none" fill="currentColor">
+          <use href="#glint" x="132" y="62"/>
+          <use href="#glint" x="302" y="166"/>
+          <use href="#glint" x="339" y="260"/>
         </g>
       </svg>
-      <span class="sketch-wordmark">Arora Couture</span>
+      <span class="sketch-tagline">Grace in Every Thread</span>
     </div>
   </div>
   <a class="skip" href="#collection">Skip to the collection</a>
