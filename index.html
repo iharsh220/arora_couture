@@ -422,9 +422,9 @@
         <a href="https://www.instagram.com/aroracouture24/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://www.facebook.com/aroracouture" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a href="https://www.pinterest.com/aroracouture24/" target="_blank" rel="noopener noreferrer">Pinterest</a>
-        <a href="https://www.threads.net/@aroracouture24" target="_blank" rel="noopener noreferrer">Threads</a>
+        <a href="https://www.threads.com/@aroracouture24" target="_blank" rel="noopener noreferrer">Threads</a>
         <a href="https://x.com/AroraCouture" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="https://www.youtube.com/@aroracouture" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.youtube.com/@AroraCouture24" target="_blank" rel="noopener noreferrer">YouTube</a>
       </nav>
       <a class="back-top" href="#top">Back to top <i data-icon="down"></i></a>
     </div>
@@ -449,8 +449,12 @@
   </template>
   <template id="enquiry">
     <form class="enquiry-form">
-      <label>Your name<input name="name" required autocomplete="name" maxlength="80"></label>
-      <label>Phone number<input name="phone" type="tel" required autocomplete="tel" maxlength="24"></label>
+      <label>Your name<input name="name" required autocomplete="name" maxlength="80" pattern=".*\S.*" title="Please enter your name."></label>
+      <label>Phone number
+        <input name="phone" type="tel" required autocomplete="tel" maxlength="24"
+          pattern="\s*(?:(?:\+?91[ \-]?|0)?[0-9](?:[ \-]?[0-9]){9}|\+(?!9[ \-]?1)[1-9](?:[ \-]?[0-9]){7,14})\s*"
+          placeholder="+91 98765 43210" title="Enter 10 digits or an international number starting with + and the country code.">
+      </label>
       <div class="form-row">
         <label>Occasion<select name="occasion" required><option value="">Choose occasion</option><option>Bridal</option><option>Mehendi / Haldi</option><option>Reception</option><option>Sangeet</option><option>Cocktail</option><option>Other</option></select></label>
         <label>Event date (optional)<input name="date" type="date"></label>
