@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffdf7">
-  <meta name="description" content="Explore Arora Couture’s bridal collections and bespoke occasion wear.">
-  <title>Arora Couture | Grace in Every Thread</title>
-  <link rel="preload" as="image" href="assets/reference/hero-bride-hd.webp">
-  <link rel="preload" as="image" href="assets/reference/hero-atelier-hd.webp">
+  <meta name="theme-color" content="#fffcf7">
+  <meta name="description" content="Discover Arora Couture’s bespoke Indian bridal and occasion wear. Explore embroidered lehengas, draped sarees and gowns, or arrange a personal consultation.">
+  <title>Arora Couture | Bespoke Bridal &amp; Occasion Wear</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp">
+  <link rel="preload" as="image" href="assets/front-fold.webp" fetchpriority="high">
   <script>
     const page = document.documentElement;
     try {
       const theme = localStorage.getItem('arora-couture-theme');
-      if (theme === 'light' || theme === 'dark') page.dataset.theme = theme;
+      if (theme === 'system' || theme === 'dark') page.dataset.theme = theme;
     } catch {
-      // The device preference remains active when storage is unavailable.
+      // Start in light mode when browser storage is unavailable.
     }
 
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -25,10 +25,10 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body id="top">
   <div class="opening-screen" aria-hidden="true">
     <div class="opening-sketch">
-      <div class="sketch-medallion"><img class="sketch-seal" src="assets/reference/seal-hd.webp" alt="" width="160" height="151"></div>
+      <div class="sketch-medallion"><img class="sketch-seal" src="assets/logo.webp" alt="" width="160" height="160"></div>
       <svg viewBox="0 0 280 310" focusable="false">
         <defs>
           <linearGradient id="sketch-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="85">
@@ -58,136 +58,369 @@
       <span class="sketch-wordmark">Arora Couture</span>
     </div>
   </div>
-  <header class="site-header" id="top">
-    <a class="wordmark" href="#top" aria-label="Arora Couture home">
-      <img class="brand-seal" src="assets/reference/seal-hd.webp" alt="" width="160" height="151">
-    </a>
-    <nav class="navigation" id="navigation" aria-label="Main navigation">
-      <a class="current" href="#top">Home</a><a href="#collection">Collections <span aria-hidden="true">⌄</span></a><a href="#craft">Bespoke Designing</a><a href="#process">About</a><a href="#social">Social Media</a><a href="#appointment">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button" data-open="search" aria-label="Search collections"><i data-icon="search"></i></button>
-      <button class="icon-button" data-open="saved" aria-label="Saved collections"><i data-icon="heart"></i></button>
-      <details class="theme-picker">
-        <summary class="icon-button" aria-label="Change color theme. Current: System" title="System theme"><i data-icon="system"></i></summary>
-        <div class="theme-options" role="group" aria-label="Color theme">
-          <button class="icon-button" type="button" data-theme-choice="system" aria-label="System theme" title="System theme" aria-pressed="true"><i data-icon="system"></i></button>
-          <button class="icon-button" type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme" aria-pressed="false"><i data-icon="light"></i></button>
-          <button class="icon-button" type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><i data-icon="dark"></i></button>
+  <a class="skip" href="#collection">Skip to the collection</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Arora Couture home">
+        <img src="assets/logo.webp" alt="" width="64" height="64">
+        <span>Arora <small>Couture</small></span>
+      </a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle menu"><i data-icon="menu"></i></button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a class="nav-link" href="#top" aria-current="location">Home</a>
+        <div class="collection-nav">
+          <a class="nav-link" href="#collection" data-filter="all">Collections</a>
+          <button type="button" aria-label="Collection categories" aria-expanded="false" aria-controls="categories"><i data-icon="chevron"></i></button>
+          <div class="popover" id="categories" hidden>
+            <a href="#collection" data-filter="all">All Looks</a>
+            <a href="#collection" data-filter="lehengas">Lehengas</a>
+            <a href="#collection" data-filter="drapes">Sarees &amp; Drapes</a>
+            <a href="#collection" data-filter="gowns">Gowns</a>
+            <a href="#collection" data-filter="sets">Suits &amp; Sets</a>
+          </div>
         </div>
-      </details>
-      <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle menu"><i data-icon="menu"></i></button>
+        <a class="nav-link" href="#craft">Bespoke</a>
+        <a class="nav-link" href="#story">Our Story</a>
+        <a class="nav-link" href="#appointment">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" data-open="search" aria-label="Search looks"><i data-icon="search"></i></button>
+        <button class="icon-button" data-open="saved" aria-label="Saved looks"><i data-icon="heart"></i></button>
+        <details class="theme-picker">
+          <summary class="icon-button" aria-label="Change theme" title="Change theme"><i data-icon="light"></i></summary>
+          <div class="popover theme-options" role="group" aria-label="Color theme">
+            <button data-theme-choice="light" aria-pressed="true"><i data-icon="light"></i>Light</button>
+            <button data-theme-choice="dark" aria-pressed="false"><i data-icon="dark"></i>Dark</button>
+            <button data-theme-choice="system" aria-pressed="false"><i data-icon="system"></i>System</button>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art bride" aria-hidden="true"></div>
-      <div class="hero-art atelier" aria-hidden="true"></div>
+      <div class="hero-image">
+        <img src="assets/front-fold.webp" alt="A crimson embroidered saree and a midnight blue gown beside the sewing table at Arora Couture." width="1586" height="992" fetchpriority="high">
+      </div>
       <div class="hero-copy">
-        <img class="seal brand-seal" src="assets/reference/seal-hd.webp" alt="Arora Couture" width="160" height="151" fetchpriority="high">
-        <h1 id="hero-title">Grace in Every Thread.</h1>
-        <p>Where individuality meets timeless elegance.<br>Discover bespoke creations crafted with passion,<br class="desktop-break"> precision and an eye for every detail.</p>
+        <svg class="lotus" viewBox="0 0 254 46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g id="sprig">
+            <path d="M2 30h76m10 0h5M127 41c-13 3-25-2-30-13 10-1 23 5 30 13Zm0 0c-17-6-21-17-21-26 7 2 13 7 16 12m5 14c-11-10-12-23-11-30 4 2 7 6 8 9"/>
+            <path d="M127 41c-11-14-3-27 0-33m0 33c-5-6-4-14 0-19m0 19c-7-1-13-5-17-9"/>
+            <path d="m79 30 4-2 4 2-4 2zM100 22q-5-1-5-6 4 0 5 6M111 11q-4-2-3-6 4 2 3 6" fill="currentColor" stroke="none"/>
+            <circle cx="103" cy="12" r="1" fill="currentColor" stroke="none"/>
+          </g>
+          <use href="#sprig" transform="translate(254 0) scale(-1 1)"/>
+          <path d="m127 1 1.6 2.6-1.6 2.5-1.6-2.5z" fill="currentColor" stroke="none"/>
+        </svg>
+        <h1 id="hero-title">Grace in <em>Every Thread</em></h1>
+        <p>Bespoke Indian wear for life’s finest celebrations.</p>
         <div class="hero-actions">
-          <a class="button gold" href="#collection">Explore Collections <span aria-hidden="true">›</span></a>
+          <a class="button" href="#collection" data-filter="all">Explore Collections <i data-icon="arrow"></i></a>
         </div>
       </div>
     </section>
 
-    <section class="collections" id="collection" aria-labelledby="collection-title">
-      <h2 class="ruled" id="collection-title">Our Collections</h2>
-      <p class="intro">A curated range for every celebration, mood and occasion.</p>
-      <div class="collection-grid">
-        <a class="collection-card" href="#bridal" data-look="bridal"><img src="assets/lehenga.jpg" alt="" decoding="async"><span>Bridal Couture <b aria-hidden="true">›</b></span></a>
-        <a class="collection-card" href="#mehendi" data-look="mehendi"><img src="assets/haldi.jpg" alt="" decoding="async"><span>Mehendi &amp; Haldi <b aria-hidden="true">›</b></span></a>
-        <a class="collection-card" href="#reception" data-look="reception"><img src="assets/reception.jpg" alt="" decoding="async"><span>Reception Wear <b aria-hidden="true">›</b></span></a>
-        <a class="collection-card" href="#contemporary" data-look="contemporary"><img src="assets/cocktail.jpg" alt="" decoding="async"><span>Contemporary Designs <b aria-hidden="true">›</b></span></a>
-        <a class="collection-card" href="#bespoke" data-look="bespoke"><img src="assets/sangeet.jpg" alt="" decoding="async"><span>Bespoke Creations <b aria-hidden="true">›</b></span></a>
+    <section class="collection wrap" id="collection" aria-labelledby="collection-title">
+      <h2 class="ruled" id="collection-title"><span>The <em>Collection</em></span></h2>
+      <div class="filters" role="group" aria-label="Filter looks">
+        <button data-filter="all" aria-pressed="true">All Looks</button>
+        <button data-filter="lehengas" aria-pressed="false">Lehengas</button>
+        <button data-filter="drapes" aria-pressed="false">Sarees &amp; Drapes</button>
+        <button data-filter="gowns" aria-pressed="false">Gowns</button>
+        <button data-filter="sets" aria-pressed="false">Suits &amp; Sets</button>
       </div>
+      <p id="collection-status" class="sr-only" aria-live="polite"></p>
+      <!-- IDs match photo numbers in Docs. Photo 15 repeats look 09. Reels 15–18 use photos 16–19. -->
+      <div class="gallery" id="looks">
+        <article class="look" id="look-01" data-category="drapes" data-tags="wedding bridal">
+          <a href="https://www.instagram.com/reel/DgFpkHsMgZh/?knvt=emw4aHNtN2hhbmw=" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/01-small.webp" srcset="assets/looks/01-small.webp 460w, assets/looks/01.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Red bridal saree with gold embroidery and pearl tassels">
+            </span>
+            <span class="look-name">Crimson Zari Saree</span>
+          </a>
+        </article>
+        <article class="look" id="look-02" data-category="lehengas" data-tags="haldi mustard mehendi">
+          <a href="https://www.instagram.com/reel/Df3-hcRM6gE/?gwpx=MWJ0dG96N3U0OTdmbg==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/02-small.webp" srcset="assets/looks/02-small.webp 460w, assets/looks/02.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Golden yellow lehenga with an embroidered hem and sheer dupatta">
+            </span>
+            <span class="look-name">Marigold Lehenga</span>
+          </a>
+        </article>
+        <article class="look" id="look-03" data-category="gowns" data-tags="cocktail reception evening">
+          <a href="https://www.instagram.com/reel/Df4jQwuswJ9/?hvrq=MWR5MGw0c3FyNDBncg==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/03-small.webp" srcset="assets/looks/03-small.webp 460w, assets/looks/03.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Navy blue beaded reception gown with a tiered skirt">
+            </span>
+            <span class="look-name">Midnight Gown</span>
+          </a>
+        </article>
+        <article class="look" id="look-04" data-category="gowns" data-tags="bridal wedding reception">
+          <a href="https://www.instagram.com/reel/DgzvhkdBRfa/?lqvp=MW4zY3RxcDcwYzQwZw==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/04-small.webp" srcset="assets/looks/04-small.webp 460w, assets/looks/04.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Embroidered ivory gown with off-shoulder sleeves and a cascading train">
+            </span>
+            <span class="look-name">Ivory Cascade Gown</span>
+          </a>
+        </article>
+        <article class="look" id="look-05" data-category="sets" data-tags="mehendi sangeet">
+          <a href="https://www.instagram.com/reel/DgAQTwsMg-K/?avpt=N3JtMnV5bGxvcWl5" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/05-small.webp" srcset="assets/looks/05-small.webp 460w, assets/looks/05.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Olive gold dhoti set with a long cape and asymmetric layers">
+            </span>
+            <span class="look-name">Olive Dhoti Drape</span>
+          </a>
+        </article>
+        <article class="look" id="look-06" data-category="lehengas" data-tags="mehendi sangeet">
+          <a href="https://www.instagram.com/reel/DhDMZ-eIntw/?cnvx=NjY4NGN3bWpqMm9i" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/06-small.webp" srcset="assets/looks/06-small.webp 460w, assets/looks/06.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Coral peach lehenga with floral embroidery and a ruffled blouse">
+            </span>
+            <span class="look-name">Coral Bloom Lehenga</span>
+          </a>
+        </article>
+        <article class="look" id="look-07" data-category="drapes" data-tags="sangeet cocktail">
+          <a href="https://www.instagram.com/reel/Dg-LDesIyvi/?knvt=djI5a3I0bXk5ZHl1" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/07-small.webp" srcset="assets/looks/07-small.webp 460w, assets/looks/07.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Mauve rose draped skirt and blouse with ruffled sleeves">
+            </span>
+            <span class="look-name">Mauve Dhoti Drape</span>
+          </a>
+        </article>
+        <article class="look" id="look-08" data-category="sets" data-tags="mehendi festive">
+          <a href="https://www.instagram.com/reel/DgXhJ8ToYTb/?bqrl=MWN3ZnkxdGt5Y2RpdA==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/08-small.webp" srcset="assets/looks/08-small.webp 460w, assets/looks/08.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Blush pink layered dress with gold borders and a sheer dupatta">
+            </span>
+            <span class="look-name">Blush Palazzo Suit</span>
+          </a>
+        </article>
+        <article class="look" id="look-09" data-category="lehengas" data-tags="wedding bridal">
+          <a href="https://www.instagram.com/reel/Df7GVlPMz_p/?knvt=MTluem1vOHN0Mm9xZw==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/09-small.webp" srcset="assets/looks/09-small.webp 460w, assets/looks/09.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Rose pink embroidered lehenga with a long blouse and sheer dupatta">
+            </span>
+            <span class="look-name">Rose Pink Lehenga</span>
+          </a>
+        </article>
+        <article class="look" id="look-10" data-category="drapes" data-tags="sangeet cocktail">
+          <a href="https://www.instagram.com/reel/DgxKJeWo7Sx/?bqrl=NzVka3ZzZWdpMHVo" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/10-small.webp" srcset="assets/looks/10-small.webp 460w, assets/looks/10.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Peach satin drape with a rose gold sequin blouse">
+            </span>
+            <span class="look-name">Peach Satin Drape</span>
+          </a>
+        </article>
+        <article class="look" id="look-11" data-category="lehengas" data-tags="wedding bridal">
+          <a href="https://www.instagram.com/reel/DgsAhbahjkC/?lqvp=NHI3anBqZmFmcHRr" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/11-small.webp" srcset="assets/looks/11-small.webp 460w, assets/looks/11.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Gold bridal lehenga covered in intricate embroidery">
+            </span>
+            <span class="look-name">Beige Bridal Lehenga</span>
+          </a>
+        </article>
+        <article class="look" id="look-12" data-category="drapes" data-tags="sangeet reception">
+          <a href="https://www.instagram.com/reel/DgkRfZWIxvS/?bqrl=cGtneDFzNmFhb3U0" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/12-small.webp" srcset="assets/looks/12-small.webp 460w, assets/looks/12.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Deep magenta saree gown with a pleated skirt and a beaded border">
+            </span>
+            <span class="look-name">Magenta Saree Gown</span>
+          </a>
+        </article>
+        <article class="look" id="look-13" data-category="sets" data-tags="haldi festive">
+          <a href="https://www.instagram.com/reel/DgdMojfBYVy/?fqnt=MXJtOWl1djVtdnhvZA==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/13-small.webp" srcset="assets/looks/13-small.webp 460w, assets/looks/13.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Mustard yellow embroidered sharara suit with a pink-edged dupatta">
+            </span>
+            <span class="look-name">Mustard Gold Set</span>
+          </a>
+        </article>
+        <article class="look" id="look-14" data-category="drapes" data-tags="cocktail reception">
+          <a href="https://www.instagram.com/reel/DgKjNU1oE1P/?cnvx=NGltOGtlZDdmMm14" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/14-small.webp" srcset="assets/looks/14-small.webp 460w, assets/looks/14.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Champagne gold saree gown with a flared satin hem">
+            </span>
+            <span class="look-name">Champagne Saree Gown</span>
+          </a>
+        </article>
+        <article class="look" id="look-16" data-category="gowns" data-tags="wedding festive">
+          <a href="https://www.instagram.com/reel/DgH9WiEh2ui/?avpt=eWh1MGJ5dG5jM2tp" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/16-small.webp" srcset="assets/looks/16-small.webp 460w, assets/looks/16.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Blush pink Anarkali gown with a gold embroidered neckline and hem">
+            </span>
+            <span class="look-name">Blush Anarkali</span>
+          </a>
+        </article>
+        <article class="look" id="look-17" data-category="gowns" data-tags="festive evening forest green black garba mehendi">
+          <a href="https://www.instagram.com/reel/DgNIpQkoO8X/?lqvp=MWh5d2lsNzJ6NzFuMQ==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/17-small.webp" srcset="assets/looks/17-small.webp 460w, assets/looks/17.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Dark Anarkali gown with gold trim and drops at the waist">
+            </span>
+            <span class="look-name">Festive Anarkali</span>
+          </a>
+        </article>
+        <article class="look portrait" id="look-18" data-category="sets" data-tags="mehendi haldi">
+          <a href="https://www.instagram.com/reel/DgSPVcOoofX/?dmpr=ZG9ubXA3N25taHc3" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/18-small.webp" srcset="assets/looks/18-small.webp 460w, assets/looks/18.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1275" alt="Bright orange embroidered dhoti suit with a matching dupatta">
+            </span>
+            <span class="look-name">Tangerine Dhoti Suit</span>
+          </a>
+        </article>
+        <article class="look" id="look-19" data-category="gowns" data-tags="sangeet cocktail">
+          <a href="https://www.instagram.com/reel/DhIVdJeIYTE/?jplx=MTM4amo0anEwY3ExZg==" target="_blank" rel="noopener noreferrer">
+            <span class="photo">
+              <img src="assets/looks/19-small.webp" srcset="assets/looks/19-small.webp 460w, assets/looks/19.webp 850w"
+                   sizes="(max-width: 740px) 45vw, (max-width: 1040px) 30vw, 22vw" loading="lazy" decoding="async"
+                   width="850" height="1133" alt="Sparkling aqua sequin blouse with a tiered pastel tulle skirt">
+            </span>
+            <span class="look-name">Aqua Splash Gown</span>
+          </a>
+        </article>
+      </div>
+      <button type="button" class="button outline more" aria-controls="looks" aria-expanded="false" hidden><span>View all looks</span><i data-icon="down"></i></button>
     </section>
 
     <section class="bespoke" id="craft" aria-labelledby="craft-title">
-      <div class="bespoke-copy">
-        <h2 id="craft-title">Bespoke Designing</h2>
-        <p class="intro">From concept to creation, we craft custom ensembles<br class="desktop-break"> that celebrate your unique style, story and occasion.</p>
-        <ul class="services">
-          <li><i data-icon="dress"></i>Personalized<br>Designs</li>
-          <li><i data-icon="fabric"></i>Curated<br>Fabrics</li>
-          <li><i data-icon="scissors"></i>Precision<br>Craftsmanship</li>
-          <li><i data-icon="gem"></i>Exclusive<br>Creations</li>
-          <li><i data-icon="calendar"></i>Occasion<br>Styling</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="process" id="process" aria-labelledby="process-title">
-      <h2 class="ruled" id="process-title">Our Process</h2>
-      <ol class="steps">
-        <li><span><i data-icon="chat"></i></span>Consultation<br>&amp; Style Brief</li>
-        <li><span><i data-icon="pen"></i></span>Design<br>Concept</li>
-        <li><span><i data-icon="fabric"></i></span>Fabric<br>Curation</li>
-        <li><span><i data-icon="scissors"></i></span>Crafting<br>&amp; Fittings</li>
-        <li><span><i data-icon="dress"></i></span>Final Creation<br>&amp; Styling</li>
-      </ol>
-    </section>
-
-    <section class="social" id="social" aria-labelledby="social-title">
-      <h2 class="ruled" id="social-title">Stay Connected</h2>
-      <p class="intro">Follow Arora Couture across your favorite platforms<br class="desktop-break"> for new collections, behind-the-scenes, styling ideas and more.</p>
-      <div class="social-grid">
-        <a href="https://www.instagram.com/aroracouture24/"><i data-icon="instagram"></i>Instagram<small>@aroracouture24</small></a>
-        <a href="https://www.facebook.com/aroracouture"><strong aria-hidden="true">f</strong>Facebook<small>@aroracouture</small></a>
-        <a href="https://www.pinterest.com/aroracouture24/"><strong aria-hidden="true">℘</strong>Pinterest<small>@aroracouture24</small></a>
-        <a href="https://x.com/AroraCouture"><strong aria-hidden="true">𝕏</strong>X<small>@AroraCouture</small></a>
-        <a href="https://www.threads.net/@aroracouture24"><strong aria-hidden="true">◎</strong>Threads<small>@aroracouture24</small></a>
-        <a href="https://www.youtube.com/@aroracouture"><i data-icon="video"></i>YouTube<small>@aroracouture</small></a>
-      </div>
-    </section>
-
-    <section class="contact" id="appointment" aria-labelledby="contact-title">
-      <div class="contact-copy">
-        <h2 class="ruled" id="contact-title">Get in Touch</h2>
-        <p class="intro">For enquiries, consultations or custom orders,<br> we’d love to hear from you.</p>
-        <address>
-          <a href="tel:+919099201402"><i data-icon="phone"></i> +91 9099201402</a>
-          <a href="mailto:aroracouture24@gmail.com"><i data-icon="mail"></i> aroracouture24@gmail.com</a>
-          <a href="https://www.aroracouture.com"><i data-icon="globe"></i> www.aroracouture.com</a>
-        </address>
-        <div class="contact-actions">
-          <button class="button gold" data-open="enquiry">Enquire Now <span aria-hidden="true">›</span></button>
-          <a class="button outline" href="https://wa.me/919099201402"><i data-icon="chat"></i> Chat on WhatsApp</a>
+      <div class="wrap split">
+        <div class="studio-art" data-reveal>
+          <img class="sketch" src="assets/reference/sketch-hd.webp" alt="A bridal sketch with swatches, gold thread and dressmaking shears" loading="lazy" width="1077" height="720">
+          <img class="detail" src="assets/reference/embroidery-hd.webp" alt="Detail of tiny white flowers embroidered in gold on tulle" loading="lazy" width="504" height="663">
+        </div>
+        <div class="section-copy" data-reveal>
+          <p class="eyebrow">Bespoke designing</p>
+          <h2 id="craft-title">Made for <em>you</em></h2>
+          <p>Bring a colour, a treasured swatch or a picture you love. We’ll shape the rest together, from the first sketch to the final fitting.</p>
+          <div class="process">
+            <details name="process" open>
+              <summary><span>01</span> Personal consultation</summary>
+              <p>Tell us about your celebration, what you love wearing and how you want to feel on the day.</p>
+            </details>
+            <details name="process">
+              <summary><span>02</span> Design &amp; fabric</summary>
+              <p>We sketch your silhouette, choose the fabric and pair it with embroidery, trims and a colour palette.</p>
+            </details>
+            <details name="process">
+              <summary><span>03</span> Fittings &amp; finishing</summary>
+              <p>We refine the fit and drape, finish the details by hand and help you style the complete look.</p>
+            </details>
+          </div>
+          <button type="button" class="button" data-open="enquiry">Book a consultation <i data-icon="arrow"></i></button>
         </div>
       </div>
     </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <img src="assets/reference/hero-bride-hd.webp" alt="A bride in a gold lehenga with delicate floral embroidery" width="1326" height="1187" loading="lazy">
+      <div data-reveal>
+        <p class="eyebrow">Arora Couture</p>
+        <h2 id="story-title">Our <em>Story</em></h2>
+        <p>At Arora Couture, a design begins with the woman who will wear it. A lighter dupatta for a long night of dancing. A border that echoes a family saree. These personal details are at the heart of our bridal and occasion wear.</p>
+        <a class="text-link" href="https://www.instagram.com/aroracouture24/" target="_blank" rel="noopener noreferrer"><i data-icon="instagram"></i> @aroracouture24 <i data-icon="external"></i></a>
+      </div>
+    </section>
+
+    <section class="contact wrap split" id="appointment" aria-labelledby="contact-title">
+      <div class="section-copy" data-reveal>
+        <p class="eyebrow">Contact the atelier</p>
+        <h2 id="contact-title">Get in <em>touch</em></h2>
+        <p>Have a celebration coming up? Ask about a look you’ve saved or start a custom order.</p>
+        <address>
+          <a href="tel:+919099201402"><i data-icon="phone"></i>+91 90992 01402</a>
+          <a href="mailto:aroracouture24@gmail.com"><i data-icon="mail"></i>aroracouture24@gmail.com</a>
+        </address>
+        <div class="contact-actions">
+          <button type="button" class="button" data-open="enquiry">Enquire now <i data-icon="arrow"></i></button>
+          <a class="button outline" href="https://wa.me/919099201402" target="_blank" rel="noopener noreferrer"><i data-icon="whatsapp"></i>WhatsApp</a>
+        </div>
+      </div>
+      <img data-reveal src="assets/reference/boutique-hd.webp" width="1182" height="543" alt="The Arora Couture boutique in ivory and gold" loading="lazy">
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="footer-brand" href="#top">Arora <small>Couture</small></a>
-    <nav aria-label="Footer navigation">
-      <a href="#top">Home</a><a href="#collection">Collections</a><a href="#craft">Bespoke Designing</a><a href="#process">About</a><a href="#social">Social Media</a><a href="#appointment">Contact</a>
-    </nav>
-    <div class="footer-social"></div>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Arora Couture home">
+        <img src="assets/logo.webp" alt="" width="64" height="64">
+        <span>Arora <small>Couture</small></span>
+      </a>
+      <nav aria-label="Social media" id="social">
+        <a href="https://www.instagram.com/aroracouture24/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/aroracouture" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.pinterest.com/aroracouture24/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+        <a href="https://www.threads.net/@aroracouture24" target="_blank" rel="noopener noreferrer">Threads</a>
+        <a href="https://x.com/AroraCouture" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.youtube.com/@aroracouture" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </nav>
+      <a class="back-top" href="#top">Back to top <i data-icon="down"></i></a>
+    </div>
   </footer>
 
   <dialog id="panel" aria-labelledby="panel-title">
-    <button class="icon-button close" aria-label="Close dialog">×</button>
-    <h2 id="panel-title"></h2>
+    <div class="panel-head">
+      <h2 id="panel-title"></h2>
+      <button class="icon-button close" aria-label="Close dialog"><i data-icon="close"></i></button>
+    </div>
     <div class="panel-body"></div>
   </dialog>
 
   <template id="search">
-    <label for="collection-search">Find a collection</label>
-    <input id="collection-search" type="search" placeholder="Search by name" autocomplete="off">
+    <label for="collection-search">Search by outfit, colour or occasion</label>
+    <input id="collection-search" type="search" placeholder="Try “lehenga” or “haldi”" autocomplete="off">
     <div class="results"></div>
+  </template>
+  <template id="saved">
+    <div class="results"></div>
+    <button type="button" class="button" data-open="enquiry">Enquire about saved looks <i data-icon="arrow"></i></button>
   </template>
   <template id="enquiry">
     <form class="enquiry-form">
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
-      <label>Occasion<select name="occasion" required><option value="">Choose an occasion</option><option>Bridal</option><option>Mehendi / Haldi</option><option>Reception</option><option>Sangeet</option><option>Cocktail</option><option>Other</option></select></label>
-      <label>Event date<input name="date" type="date"></label>
-      <label>Tell us about your look<textarea name="details" rows="3"></textarea></label>
-      <button class="button gold" type="submit">Continue to WhatsApp</button>
+      <label>Your name<input name="name" required autocomplete="name" maxlength="80"></label>
+      <label>Phone number<input name="phone" type="tel" required autocomplete="tel" maxlength="24"></label>
+      <div class="form-row">
+        <label>Occasion<select name="occasion" required><option value="">Choose occasion</option><option>Bridal</option><option>Mehendi / Haldi</option><option>Reception</option><option>Sangeet</option><option>Cocktail</option><option>Other</option></select></label>
+        <label>Event date (optional)<input name="date" type="date"></label>
+      </div>
+      <label>Tell us about your look (optional)<textarea name="details" rows="3" maxlength="600"></textarea></label>
+      <label class="include-saved"><input type="checkbox" name="saved" checked><span></span></label>
+      <button class="button" type="submit"><i data-icon="whatsapp"></i> Continue to WhatsApp</button>
     </form>
   </template>
 </body>

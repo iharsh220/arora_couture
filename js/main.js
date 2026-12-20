@@ -18,212 +18,297 @@ if (opening.classList.contains('opening')) {
 
 const icons = {
   system: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
-  light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  light: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.4m0 16.2v2.4M1.5 12h2.4m16.2 0h2.4M4.6 4.6l1.7 1.7m11.4 11.4 1.7 1.7M4.6 19.4l1.7-1.7m11.4-11.4 1.7-1.7"/>',
   dark: '<path d="M21 13.2A9 9 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z"/>',
-  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
-  heart: '<path d="M12 21 4 13C-2 7 6 1 12 7c6-6 14 0 8 6z"/>',
-  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
-  dress: '<path d="M10 2h4m-4 0c1 4-4 4-3 8l3 3-4 9h12l-4-9 3-3c1-4-4-4-3-8m-4 11h4"/>',
-  fabric: '<path d="m2 12 10-7 10 7-10 7zm1 4 9 6 9-6M7 9l10 7"/>',
-  scissors: '<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 3M16 16 5 3"/>',
-  gem: '<path d="M2 9 6 4h12l4 5-10 12zM2 9h20M8 9l4 12 4-12-4-5z"/>',
-  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
-  chat: '<path d="M22 11a10 9 0 0 1-14 8l-5 2 1.5-5A10 9 0 1 1 22 11Z"/><path d="M8 11h.1m4 0h.1m4 0h.1"/>',
-  pen: '<path d="m3 21 1-5L17 3l4 4L8 20zm12-16 4 4M4 16l4 4m3 1h10"/>',
-  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.1"/>',
-  video: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+  search: '<circle cx="10.6" cy="10.6" r="7.7"/><path d="m16.25 16.25 5.25 5.25"/>',
+  heart: '<path d="M12 21 3.9 12.8C-1.8 6.7 6.5-1 12 6c5.5-7 13.8.7 8.1 6.8Z"/>',
+  menu: '<path d="M2 6h20M2 12h20M2 18h20"/>',
+  close: '<path d="M4 4l16 16M4 20 20 4"/>',
+  chevron: '<path d="m5 9 7 7 7-7"/>',
+  arrow: '<path d="M-5 12h34m-7-7 7 7-7 7"/>',
+  down: '<path d="M12 2v20m-7-7 7 7 7-7"/>',
+  external: '<path d="M5 19 19 5M6 5h13v13"/>',
+  reel: '<rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M3 8.5h18M8 3l3 5m3-5 3 5"/><path d="m10 12 5 2.75-5 2.75z" fill="currentColor" stroke-width="1"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.75" r=".4"/>',
   phone: '<path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3-1 4C11 23 1 13 3 4z"/>',
   mail: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
-  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  whatsapp: '<path d="M3.7 16.7 2 22l5.5-1.5A9.6 9.6 0 1 0 3.7 16.7Z"/><path d="M8 7c-3 3 5 11 8 10l1-2-3-1.5-1 1c-1.7-.8-2.5-1.8-3.4-3.6l1-1L9 7Z" stroke-width="1.2"/>',
 };
 
-document.querySelectorAll('[data-icon]').forEach((icon) => {
-  icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[icon.dataset.icon]}</svg>`;
-});
+function icon(name) {
+  const box = name === 'arrow' ? '-6 0 37 24' : '0 0 24 24';
+  return `<svg viewBox="${box}" aria-hidden="true">${icons[name]}</svg>`;
+}
+
+function renderIcons(container) {
+  container.querySelectorAll('[data-icon]').forEach((item) => {
+    item.innerHTML = icon(item.dataset.icon);
+  });
+}
+renderIcons(document);
+document.querySelectorAll('template').forEach((template) => renderIcons(template.content));
 
 const themePicker = document.querySelector('.theme-picker');
 const themeSummary = themePicker.querySelector('summary');
 const themeChoices = [...themePicker.querySelectorAll('[data-theme-choice]')];
-const themeColor = document.querySelector('meta[name="theme-color"]');
-const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
-const themeStorageKey = 'arora-couture-theme';
 
-function syncThemeColor() {
-  themeColor.content = getComputedStyle(document.documentElement).backgroundColor;
+function syncTheme() {
+  const mode = document.documentElement.dataset.theme;
+  themeChoices.forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode));
+  });
+  themeSummary.innerHTML = `<i>${icon(mode)}</i>`;
+  themeSummary.setAttribute('aria-label', `Change theme, currently ${mode}`);
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).backgroundColor;
 }
 
-function syncThemePicker() {
-  const activeMode = document.documentElement.dataset.theme || 'system';
-  const activeChoice = themeChoices.find((choice) => choice.dataset.themeChoice === activeMode);
-  themeChoices.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === activeChoice)));
-  const label = activeChoice.getAttribute('aria-label');
-  themeSummary.replaceChildren(activeChoice.firstElementChild.cloneNode(true));
-  themeSummary.setAttribute('aria-label', `Change color theme. Current: ${label}`);
-  themeSummary.title = label;
-  syncThemeColor();
-}
-
-themeChoices.forEach((choice) => {
-  choice.addEventListener('click', () => {
-    const mode = choice.dataset.themeChoice;
-    if (mode === 'system') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = mode;
-
+themeChoices.forEach((button) => {
+  button.addEventListener('click', () => {
+    const mode = button.dataset.themeChoice;
+    document.documentElement.dataset.theme = mode;
     try {
-      if (mode === 'system') localStorage.removeItem(themeStorageKey);
-      else localStorage.setItem(themeStorageKey, mode);
+      localStorage.setItem('arora-couture-theme', mode);
     } catch {
-      // The selected theme still applies to the current page.
+      // Keep the selected theme for this visit.
     }
-    syncThemePicker();
+    syncTheme();
     themePicker.open = false;
     themeSummary.focus();
   });
 });
-document.addEventListener('click', (event) => {
-  if (!themePicker.contains(event.target)) themePicker.open = false;
-});
-themePicker.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !themePicker.open) return;
-  themePicker.open = false;
-  themeSummary.focus();
-});
-deviceTheme.addEventListener('change', syncThemeColor);
-syncThemePicker();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+syncTheme();
 
-const details = {
-  bridal: ['lehenga.jpg', 'Hand-embellished silhouettes for the wedding ceremony.'],
-  mehendi: ['haldi.jpg', 'Golden mirror work and gota borders for festive daytime celebrations.'],
-  reception: ['reception.jpg', 'Beadwork, sculpted silhouettes and layered tulle for the reception.'],
-  contemporary: ['cocktail.jpg', 'Modern draping and embroidered details for cocktail evenings.'],
-  bespoke: ['sangeet.jpg', 'A made-to-measure ensemble developed with you from first sketch to final fitting.'],
-};
-const cards = [...document.querySelectorAll('[data-look]')].map((card) => ({
-  id: card.dataset.look,
-  name: card.querySelector('span').firstChild.textContent.trim(),
-}));
-const panel = document.querySelector('#panel');
-const panelTitle = panel.querySelector('h2');
-const panelBody = panel.querySelector('.panel-body');
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-const savedKey = 'arora-couture-saved';
-let saved = new Set();
+const collectionNav = document.querySelector('.collection-nav');
+const categories = document.querySelector('#categories');
+const categoryButton = collectionNav.querySelector('button');
 
-try {
-  saved = new Set(JSON.parse(localStorage.getItem(savedKey) || '[]'));
-} catch {
-  // Saving still works for this session when browser storage is unavailable.
+function setCategories(open) {
+  categories.hidden = !open;
+  categoryButton.setAttribute('aria-expanded', String(open));
 }
 
 function setMenu(open) {
   navigation.classList.toggle('is-open', open);
   menu.setAttribute('aria-expanded', String(open));
+  menu.querySelector('i').innerHTML = icon(open ? 'close' : 'menu');
+  setCategories(false);
 }
 
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
-navigation.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
+menu.addEventListener('click', (event) => {
+  event.stopPropagation();
+  themePicker.open = false;
+  setMenu(!navigation.classList.contains('is-open'));
+});
+categoryButton.addEventListener('click', () => setCategories(categories.hidden));
+matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false));
+function dismissOutside(target) {
+  if (!themePicker.contains(target)) themePicker.open = false;
+  if (!collectionNav.contains(target)) setCategories(false);
+  if (navigation.classList.contains('is-open') && !navigation.contains(target) && !menu.contains(target)) setMenu(false);
+}
+document.addEventListener('focusin', (event) => dismissOutside(event.target));
+document.addEventListener('click', (event) => {
+  dismissOutside(event.target);
+  if (event.target.closest('#navigation a')) setMenu(false);
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !panel.open && navigation.classList.contains('is-open')) {
+  if (event.key !== 'Escape') return;
+  if (themePicker.open) {
+    themePicker.open = false;
+    themeSummary.focus();
+  } else if (!categories.hidden) {
+    setCategories(false);
+    categoryButton.focus();
+  } else if (navigation.classList.contains('is-open')) {
     setMenu(false);
     menu.focus();
   }
 });
-matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
 
-document.querySelectorAll('.social-grid a').forEach((link) => {
-  const shortcut = document.createElement('a');
-  shortcut.href = link.href;
-  shortcut.setAttribute('aria-label', link.querySelector('small').previousSibling.textContent.trim());
-  shortcut.append(link.firstElementChild.cloneNode(true));
-  document.querySelector('.footer-social').append(shortcut);
+// Track the section under the sticky navigation, including the last short section.
+const navLinks = [...navigation.querySelectorAll('.nav-link')];
+const sections = navLinks.map((link) => document.querySelector(link.hash));
+function highlightSection() {
+  const threshold = Math.max(110, window.innerHeight * .28);
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  let active = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= threshold) active = i;
+  });
+  if (atEnd) active = sections.length - 1;
+  if (navLinks[active].hasAttribute('aria-current')) return;
+  navLinks.forEach((link) => link.removeAttribute('aria-current'));
+  navLinks[active].setAttribute('aria-current', 'location');
+}
+window.addEventListener('scroll', highlightSection, { passive: true });
+window.addEventListener('resize', highlightSection);
+
+const looks = [...document.querySelectorAll('.look')].map((card) => {
+  const name = card.querySelector('.look-name').textContent;
+  const image = card.querySelector('img');
+  const link = card.querySelector('a');
+  const terms = [name, card.dataset.category, card.dataset.tags, image.alt].join(' ').toLowerCase();
+  link.insertAdjacentHTML('beforeend', '<span class="sr-only"> on Instagram (opens in a new tab)</span>');
+  card.querySelector('.photo').insertAdjacentHTML('beforeend',
+    `<span class="photo-action"><i>${icon('reel')}</i><span>Watch reel</span></span>`);
+  card.querySelector('.look-name').insertAdjacentHTML('beforeend', `<i>${icon('external')}</i>`);
+  return { id: card.id, card, name, link, image, terms };
 });
 
-function showPanel(title, view) {
-  panelTitle.textContent = title;
-  panelBody.replaceChildren();
-  if (view) panelBody.append(document.querySelector('#' + view).content.cloneNode(true));
+const moreButton = document.querySelector('.more');
+const filters = [...document.querySelectorAll('.filters button')];
+const tablet = matchMedia('(min-width: 741px) and (max-width: 1040px)');
+let filter = 'all';
+let expanded = false;
+
+function filterLooks() {
+  const matches = looks.filter(({ card }) => filter === 'all' || filter === card.dataset.category);
+  const startCount = tablet.matches ? 6 : 8;
+  const visible = expanded ? matches : matches.slice(0, startCount);
+  looks.forEach((look) => look.card.hidden = !visible.includes(look));
+  filters.forEach((button) => button.setAttribute('aria-pressed', String(filter === button.dataset.filter)));
+  moreButton.hidden = matches.length <= startCount;
+  moreButton.setAttribute('aria-expanded', String(expanded));
+  moreButton.querySelector('span').textContent = expanded ? 'Show fewer looks' : `View all ${matches.length} looks`;
+  document.querySelector('#collection-status').textContent = `Showing ${visible.length} of ${matches.length} looks`;
+  highlightSection();
+}
+
+document.querySelectorAll('[data-filter]').forEach((button) => {
+  button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    expanded = false;
+    filterLooks();
+  });
+});
+moreButton.addEventListener('click', () => {
+  expanded = !expanded;
+  filterLooks();
+  if (!expanded) document.querySelector('#collection').scrollIntoView();
+  else looks[tablet.matches ? 6 : 8].link.focus({ preventScroll: true });
+});
+tablet.addEventListener('change', filterLooks);
+filterLooks();
+
+// Gallery links stay native so Instagram can handle the URL on supported devices.
+const savedKey = 'arora-couture-saved-looks';
+const savedButton = document.querySelector('[data-open="saved"]');
+let saved = new Set();
+try {
+  const ids = JSON.parse(localStorage.getItem(savedKey) || '[]');
+  saved = new Set(looks.filter(({ id }) => ids.includes(id)).map(({ id }) => id));
+} catch {
+  // A private window may block persistent storage.
+}
+
+function saveButton(look) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'icon-button save';
+  button.dataset.save = look.id;
+  button.setAttribute('aria-label', `Save ${look.name}`);
+  button.setAttribute('aria-pressed', String(saved.has(look.id)));
+  button.innerHTML = `<i>${icon('heart')}</i>`;
+  return button;
+}
+
+function updateSavedIndicator() {
+  savedButton.classList.toggle('has-looks', saved.size > 0);
+  savedButton.setAttribute('aria-label', `Saved looks (${saved.size})`);
+}
+
+looks.forEach((look) => look.card.append(saveButton(look)));
+updateSavedIndicator();
+
+const panel = document.querySelector('#panel');
+const panelBody = panel.querySelector('.panel-body');
+const titles = { search: 'Search the collection', saved: 'Saved looks', enquiry: 'Your enquiry' };
+
+function renderResults(matches, empty) {
+  const results = panel.querySelector('.results');
+  results.replaceChildren();
+  if (!matches.length) results.textContent = empty;
+  matches.forEach((look) => {
+    const row = document.createElement('div');
+    row.className = 'result';
+    const link = look.link.cloneNode(false);
+    const image = look.image.cloneNode();
+    image.removeAttribute('srcset');
+    const caption = document.createElement('span');
+    caption.textContent = look.name;
+    const hint = document.createElement('small');
+    hint.innerHTML = 'Watch reel <span aria-hidden="true">↗</span><span class="sr-only"> on Instagram (opens in a new tab)</span>';
+    caption.append(hint);
+    link.append(image, caption);
+    row.append(link, saveButton(look));
+    results.append(row);
+  });
+}
+
+function renderSaved() {
+  renderResults(looks.filter(({ id }) => saved.has(id)), 'Tap the heart on a look to save it here.');
+  panel.querySelector('[data-open="enquiry"]').hidden = !saved.size;
+}
+
+function toggleSaved(button) {
+  const id = button.dataset.save;
+  if (saved.has(id)) saved.delete(id);
+  else saved.add(id);
+  try {
+    localStorage.setItem(savedKey, JSON.stringify([...saved]));
+  } catch {
+    // Retain the changes in memory for this visit.
+  }
+  updateSavedIndicator();
+  document.querySelectorAll(`[data-save="${id}"]`).forEach((item) => {
+    item.setAttribute('aria-pressed', String(saved.has(id)));
+  });
+  if (panel.open && panel.dataset.view === 'saved') {
+    const index = [...panel.querySelectorAll('[data-save]')].indexOf(button);
+    renderSaved();
+    const remaining = panel.querySelectorAll('[data-save]');
+    (remaining[index] || remaining[remaining.length - 1] || panel.querySelector('.close')).focus();
+  }
+}
+
+function showPanel(view) {
+  panel.dataset.view = view;
+  panel.querySelector('h2').textContent = titles[view];
+  panelBody.replaceChildren(document.querySelector('#' + view).content.cloneNode(true));
+  if (view === 'search') {
+    const input = panel.querySelector('input');
+    const update = () => {
+      const words = input.value.toLowerCase().trim().split(/\s+/);
+      renderResults(looks.filter(({ terms }) => words.every((word) => terms.includes(word))),
+        'No matching looks. Try another colour, occasion or style.');
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  if (view === 'saved') renderSaved();
+  if (view === 'enquiry') {
+    const include = panel.querySelector('.include-saved');
+    include.hidden = !saved.size;
+    include.querySelector('input').checked = saved.size > 0;
+    include.querySelector('span').textContent = `Include ${saved.size} saved look${saved.size === 1 ? '' : 's'}`;
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    panel.querySelector('[type="date"]').min = now.toISOString().slice(0, 10);
+  }
   if (!panel.open) panel.showModal();
-}
-
-function showLook(card) {
-  const [image, description] = details[card.id];
-  showPanel(card.name);
-  const preview = document.createElement('div');
-  preview.className = 'look-preview';
-  preview.innerHTML = `<img src="assets/${image}" alt="${card.name}">
-    <div><p>${description}</p><button class="button outline" type="button"></button>
-    <button class="button gold" type="button" data-open="enquiry">Enquire Now</button></div>`;
-  const saveButton = preview.querySelector('.outline');
-  const updateSaveButton = () => {
-    const isSaved = saved.has(card.id);
-    saveButton.textContent = isSaved ? 'Saved' : 'Save collection';
-    saveButton.setAttribute('aria-pressed', String(isSaved));
-  };
-  updateSaveButton();
-  saveButton.addEventListener('click', () => {
-    if (saved.has(card.id)) saved.delete(card.id);
-    else saved.add(card.id);
-    try {
-      localStorage.setItem(savedKey, JSON.stringify([...saved]));
-    } catch {
-      // The current session retains the selection.
-    }
-    updateSaveButton();
-  });
-  panelBody.append(preview);
-  saveButton.focus();
-}
-
-function renderResults(container, matches, emptyMessage) {
-  container.replaceChildren();
-  if (!matches.length) container.textContent = emptyMessage;
-  matches.forEach((card) => {
-    const result = document.createElement('button');
-    result.className = 'result';
-    result.textContent = card.name;
-    result.addEventListener('click', () => showLook(card));
-    container.append(result);
-  });
+  panel.scrollTop = 0;
+  panelBody.querySelector('input')?.focus();
 }
 
 document.addEventListener('click', (event) => {
-  const look = event.target.closest('[data-look]');
-  if (look) {
-    event.preventDefault();
-    showLook(cards.find((card) => card.id === look.dataset.look));
-    return;
-  }
-
-  const action = event.target.closest('[data-open]')?.dataset.open;
-  if (action === 'enquiry') {
-    showPanel('Enquire Now', 'enquiry');
-    panelBody.querySelector('input').focus();
-  }
-  if (action === 'saved') {
-    showPanel('Saved Collections');
-    const results = document.createElement('div');
-    results.className = 'results';
-    panelBody.append(results);
-    renderResults(results, cards.filter((card) => saved.has(card.id)), 'Save a collection to find it here.');
-  }
-  if (action === 'search') {
-    showPanel('Search Collections', 'search');
-    const input = panelBody.querySelector('input');
-    const results = panelBody.querySelector('.results');
-    const update = () => renderResults(
-      results,
-      cards.filter((card) => card.name.toLowerCase().includes(input.value.trim().toLowerCase())),
-      'No matching collections.',
-    );
-    input.addEventListener('input', update);
-    update();
-    input.focus();
-  }
+  const save = event.target.closest('[data-save]');
+  const action = event.target.closest('[data-open]');
+  if (save) toggleSaved(save);
+  if (action) showPanel(action.dataset.open);
 });
-
 panel.querySelector('.close').addEventListener('click', () => panel.close());
 panel.addEventListener('click', (event) => {
   if (event.target !== panel) return;
@@ -242,6 +327,21 @@ panel.addEventListener('submit', (event) => {
     `Occasion: ${fields.get('occasion')}`,
   ];
   if (fields.get('date')) message.push(`Event date: ${fields.get('date')}`);
+  if (fields.has('saved')) {
+    const names = looks.filter(({ id }) => saved.has(id)).map(({ name }) => name);
+    message.push(`Saved looks: ${names.join(', ')}`);
+  }
   if (fields.get('details')) message.push(`Details: ${fields.get('details')}`);
-  window.location.href = 'https://wa.me/919099201402?text=' + encodeURIComponent(message.join('\n'));
+  window.open('https://wa.me/919099201402?text=' + encodeURIComponent(message.join('\n')), '_blank', 'noopener,noreferrer');
 });
+
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('reveal');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: .1 });
+  document.querySelectorAll('[data-reveal]').forEach((element) => reveal.observe(element));
+}
